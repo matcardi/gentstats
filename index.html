@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHCB Gents G1 &amp; G2 – Seizoen 2026–2027</title>
+<style>
+:root{color-scheme:light dark}
+#dash-root{
+  --color-fg:#1a1a1a;--color-fg-muted:#6b6b6b;--color-bg:#f6f6f7;--color-panel:#ffffff;--color-border-line:#e3e3e6;
+  --color-ok:#2e8b57;--color-warn:#c98a00;--color-bad:#c1121c;
+  --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:18px;--cds-font-size-title:28px;
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:16px;--cds-gap-xl:28px;
+  --cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-pad-xl:24px;--cds-radius:10px;
+  --cds-chart-grid:#ececef;--cds-chart-axis:#cfcfd4;--cds-text-secondary:#6b6b6b;
+  --cds-surface-popover:#ffffff;--cds-border:#dcdce0;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark){
+  #dash-root{
+    --color-fg:#ececf0;--color-fg-muted:#a2a3ad;--color-bg:#16171f;--color-panel:#1f2029;--color-border-line:#30313c;
+    --color-ok:#4cbb7f;--color-bad:#ff5a62;
+    --cds-chart-grid:#2b2c36;--cds-chart-axis:#444652;--cds-text-secondary:#a2a3ad;
+    --cds-surface-popover:#262733;--cds-border:#3a3b47;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.5);
+  }
+}
+html,body{margin:0;background:var(--page-bg,#f6f6f7)}
+@media (prefers-color-scheme: dark){html,body{background:#16171f}}
+#dash-root{max-width:1200px;margin:0 auto;padding:16px;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>window.KHCB_DATA = {"spelers": "ploeg,nr,speler,rol,status,bijnaam\nG1,1,Jean-Michel Buess,GK,actief,jeanmie\nG1,2,Louis Lowagie,,actief,loes\nG1,3,Frédéric Nemery,,actief,nemme\nG1,7,Christophe Van Maele,,actief,vm\nG1,8,Thibault Marchand,,actief,marsjang\nG1,9,Mathieu Cardinael,C,actief,cardi\nG1,12,Xavier Pattyn,,actief,javier\nG1,16,Alexander Hoogmartens,,actief,alex\nG1,19,Pieter-Jan Bruneel,,actief,peach\nG1,20,Pieter Beyne,,actief,pittou\nG1,51,Domagoj Cefko,,actief,thomahawk\nG1,84,Matthew Bell,,actief,director\nG2,4,Mathieu Paulus,,actief,mousti\nG2,5,Andy Catteceur,,actief,andy\nG2,6,Alexis Mandeville,,actief,flex\nG2,11,Maxim Serruys,,actief,max\nG2,14,Michaël Deslypere,C,actief,mich\nG2,15,Cédric Mandeville,,actief,cé\nG2,17,Yves Rongé,GK,actief,yves\nG2,18,David Lehmann,,actief,crazydave\nG2,21,Anthony Jacobs,,actief,jacobs\nG2,22,Thomas Verdonck,,actief,thommy\nG2,23,Vincent Lanssens,,actief,lanssens\nG2,57,Nicolas Ruzette,,actief,nico\n,10,Peter Richards,,comeback,pete\n,13,Laurens Oversier,,comeback,lauwi\n", "wedstrijden": "seizoen,id,ploeg,datum,tegenstander,locatie,voor,tegen,motm_status\nOutdoor,O1,G1,2026-09-07,Rapid G1,Thuis,13,2,Gestemd\nOutdoor,O2,G2,2026-09-07,Herakles G1,Thuis,5,5,Gestemd\nOutdoor,O3,G2,2026-09-21,Gantoise G1,Uit,7,2,Gestemd\nOutdoor,O4,G1,2026-10-05,Herakles G3,Uit,3,3,Geen stemming\nOutdoor,O5,G2,2026-10-05,Rapid G1,Thuis,16,0,Gestemd\nOutdoor,O6,G1,2026-10-19,Dragons G2,Thuis,13,6,Gestemd\nOutdoor,O7,G2,2026-10-19,Merode G1,Uit,6,3,Gestemd\nOutdoor,O8,G1,2026-10-26,Merode G1,Uit,5,3,Gestemd\nOutdoor,O9,G1,2026-11-16,Herakles G1,Thuis,6,5,Gestemd\nOutdoor,O10,G1,2026-11-30,Gantoise G1,Uit,3,2,Gestemd\nOutdoor,O11,G2,2026-11-30,Herakles G3,Thuis,3,3,Gestemd\n", "goals": "seizoen,wedstrijd,ploeg,speler,goals\nOutdoor,O1,G1,Matthew Bell,4\nOutdoor,O1,G1,Domagoj Cefko,4\nOutdoor,O1,G1,Frédéric Nemery,2\nOutdoor,O1,G1,Mathieu Cardinael,2\nOutdoor,O1,G1,Thibault Marchand,1\nOutdoor,O2,G2,Michaël Deslypere,3\nOutdoor,O2,G2,Maxim Serruys,1\nOutdoor,O2,G2,Mathieu Paulus,1\nOutdoor,O3,G2,Maxim Serruys,2\nOutdoor,O3,G2,Nicolas Ruzette,2\nOutdoor,O3,G2,Mathieu Paulus,1\nOutdoor,O3,G2,Thomas Verdonck,1\nOutdoor,O3,G2,Michaël Deslypere,1\nOutdoor,O4,G1,Mathieu Cardinael,1\nOutdoor,O4,G1,Matthew Bell,1\nOutdoor,O4,G1,Thibault Marchand,1\nOutdoor,O5,G2,Michaël Deslypere,5\nOutdoor,O5,G2,Alexis Mandeville,4\nOutdoor,O5,G2,Mathieu Paulus,3\nOutdoor,O5,G2,Anthony Jacobs,1\nOutdoor,O5,G2,Cédric Mandeville,1\nOutdoor,O5,G2,Maxim Serruys,1\nOutdoor,O5,G2,Thomas Verdonck,1\nOutdoor,O6,G1,Mathieu Cardinael,2\nOutdoor,O6,G1,Thibault Marchand,1\nOutdoor,O6,G1,Domagoj Cefko,4\nOutdoor,O6,G1,Matthew Bell,6\nOutdoor,O7,G2,Alexis Mandeville,3\nOutdoor,O7,G2,Mathieu Paulus,1\nOutdoor,O7,G2,Michaël Deslypere,1\nOutdoor,O7,G2,Maxim Serruys,1\nOutdoor,O8,G1,Matthew Bell,4\nOutdoor,O8,G1,Domagoj Cefko,1\nOutdoor,O9,G1,Domagoj Cefko,3\nOutdoor,O9,G1,Matthew Bell,3\nOutdoor,O10,G1,Thibault Marchand,1\nOutdoor,O10,G1,Mathieu Cardinael,1\nOutdoor,O10,G1,Pieter Beyne,1\nOutdoor,O11,G2,Alexis Mandeville,2\nOutdoor,O11,G2,Mathieu Paulus,1\n", "motm": "seizoen,wedstrijd,ploeg,speler,stemmen\nOutdoor,O1,G1,Domagoj Cefko,11\nOutdoor,O1,G1,Thibault Marchand,4\nOutdoor,O1,G1,Matthew Bell,6\nOutdoor,O1,G1,Pieter-Jan Bruneel,3\nOutdoor,O1,G1,Xavier Pattyn,1\nOutdoor,O1,G1,Frédéric Nemery,3\nOutdoor,O2,G2,Cédric Mandeville,8\nOutdoor,O2,G2,Michaël Deslypere,8\nOutdoor,O2,G2,Nicolas Ruzette,16\nOutdoor,O2,G2,Yves Rongé,1\nOutdoor,O2,G2,David Lehmann,3\nOutdoor,O3,G2,David Lehmann,4\nOutdoor,O3,G2,Maxim Serruys,4\nOutdoor,O3,G2,Thomas Verdonck,14\nOutdoor,O3,G2,Cédric Mandeville,3\nOutdoor,O3,G2,Michaël Deslypere,1\nOutdoor,O3,G2,Mathieu Paulus,1\nOutdoor,O3,G2,Yves Rongé,0\nOutdoor,O3,G2,Vincent Lanssens,0\nOutdoor,O3,G2,Andy Catteceur,0\nOutdoor,O5,G2,Alexis Mandeville,6\nOutdoor,O5,G2,Yves Rongé,9\nOutdoor,O5,G2,Michaël Deslypere,5\nOutdoor,O5,G2,Andy Catteceur,1\nOutdoor,O5,G2,David Lehmann,2\nOutdoor,O5,G2,Maxim Serruys,2\nOutdoor,O5,G2,Cédric Mandeville,1\nOutdoor,O5,G2,Thomas Verdonck,4\nOutdoor,O5,G2,Anthony Jacobs,2\nOutdoor,O5,G2,Mathieu Paulus,1\nOutdoor,O6,G1,Frédéric Nemery,3\nOutdoor,O6,G1,Mathieu Cardinael,1\nOutdoor,O6,G1,Xavier Pattyn,1\nOutdoor,O6,G1,Thibault Marchand,1\nOutdoor,O6,G1,Domagoj Cefko,10\nOutdoor,O6,G1,Pieter Beyne,6\nOutdoor,O6,G1,Jean-Michel Buess,1\nOutdoor,O6,G1,Matthew Bell,9\nOutdoor,O6,G1,Pieter-Jan Bruneel,1\nOutdoor,O7,G2,Michaël Deslypere,7\nOutdoor,O7,G2,Mathieu Paulus,4\nOutdoor,O7,G2,Alexis Mandeville,7\nOutdoor,O7,G2,David Lehmann,7\nOutdoor,O7,G2,Yves Rongé,1\nOutdoor,O8,G1,Domagoj Cefko,8\nOutdoor,O8,G1,Jean-Michel Buess,6\nOutdoor,O8,G1,Xavier Pattyn,3\nOutdoor,O8,G1,Pieter Beyne,2\nOutdoor,O8,G1,Christophe Van Maele,1\nOutdoor,O8,G1,Frédéric Nemery,3\nOutdoor,O8,G1,Matthew Bell,3\nOutdoor,O9,G1,Jean-Michel Buess,11\nOutdoor,O9,G1,Domagoj Cefko,7\nOutdoor,O9,G1,Matthew Bell,1\nOutdoor,O9,G1,Thibault Marchand,1\nOutdoor,O9,G1,Xavier Pattyn,5\nOutdoor,O9,G1,Christophe Van Maele,1\nOutdoor,O9,G1,Pieter-Jan Bruneel,1\nOutdoor,O10,G1,Mathieu Cardinael,1\nOutdoor,O10,G1,Pieter-Jan Bruneel,12\nOutdoor,O10,G1,Xavier Pattyn,8\nOutdoor,O10,G1,Frédéric Nemery,2\nOutdoor,O10,G1,Christophe Van Maele,1\nOutdoor,O10,G1,Jean-Michel Buess,3\nOutdoor,O11,G2,Alexis Mandeville,18\nOutdoor,O11,G2,Maxim Serruys,1\nOutdoor,O11,G2,Michaël Deslypere,2\nOutdoor,O11,G2,Mathieu Paulus,9\nOutdoor,O11,G2,Thomas Verdonck,1\nOutdoor,O11,G2,David Lehmann,2\nOutdoor,O11,G2,Nicolas Ruzette,2\n", "aanwezigheid": "seizoen,activiteit,datum,type,ploeg,speler,aanwezig,bar_id\nOutdoor,T17/08,2026-08-17,Training,G1,Jean-Michel Buess,0,T17/08\nOutdoor,T17/08,2026-08-17,Training,G1,Louis Lowagie,0,T17/08\nOutdoor,T17/08,2026-08-17,Training,G1,Frédéric Nemery,0,T17/08\nOutdoor,T17/08,2026-08-17,Training,G1,Christophe Van Maele,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G1,Thibault Marchand,0,T17/08\nOutdoor,T17/08,2026-08-17,Training,G1,Mathieu Cardinael,0,T17/08\nOutdoor,T17/08,2026-08-17,Training,G1,Xavier Pattyn,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G1,Alexander Hoogmartens,0,T17/08\nOutdoor,T17/08,2026-08-17,Training,G1,Pieter-Jan Bruneel,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G1,Pieter Beyne,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G1,Domagoj Cefko,0,T17/08\nOutdoor,T17/08,2026-08-17,Training,G1,Matthew Bell,0,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,Mathieu Paulus,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,Andy Catteceur,0,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,Alexis Mandeville,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,Maxim Serruys,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,Michaël Deslypere,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,Cédric Mandeville,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,Yves Rongé,0,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,David Lehmann,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,Anthony Jacobs,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,Thomas Verdonck,1,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,Vincent Lanssens,0,T17/08\nOutdoor,T17/08,2026-08-17,Training,G2,Nicolas Ruzette,1,T17/08\nOutdoor,T24/08,2026-08-24,Training,G1,Jean-Michel Buess,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G1,Louis Lowagie,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G1,Frédéric Nemery,1,T24/08\nOutdoor,T24/08,2026-08-24,Training,G1,Christophe Van Maele,1,T24/08\nOutdoor,T24/08,2026-08-24,Training,G1,Thibault Marchand,1,T24/08\nOutdoor,T24/08,2026-08-24,Training,G1,Mathieu Cardinael,1,T24/08\nOutdoor,T24/08,2026-08-24,Training,G1,Xavier Pattyn,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G1,Alexander Hoogmartens,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G1,Pieter-Jan Bruneel,1,T24/08\nOutdoor,T24/08,2026-08-24,Training,G1,Pieter Beyne,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G1,Domagoj Cefko,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G1,Matthew Bell,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,Mathieu Paulus,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,Andy Catteceur,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,Alexis Mandeville,1,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,Maxim Serruys,1,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,Michaël Deslypere,1,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,Cédric Mandeville,1,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,Yves Rongé,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,David Lehmann,1,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,Anthony Jacobs,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,Thomas Verdonck,1,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,Vincent Lanssens,0,T24/08\nOutdoor,T24/08,2026-08-24,Training,G2,Nicolas Ruzette,1,T24/08\nOutdoor,T31/08,2026-08-31,Training,G1,Jean-Michel Buess,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G1,Louis Lowagie,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G1,Frédéric Nemery,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G1,Christophe Van Maele,1,T31/08\nOutdoor,T31/08,2026-08-31,Training,G1,Thibault Marchand,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G1,Mathieu Cardinael,1,T31/08\nOutdoor,T31/08,2026-08-31,Training,G1,Xavier Pattyn,1,T31/08\nOutdoor,T31/08,2026-08-31,Training,G1,Alexander Hoogmartens,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G1,Pieter-Jan Bruneel,1,T31/08\nOutdoor,T31/08,2026-08-31,Training,G1,Pieter Beyne,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G1,Domagoj Cefko,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G1,Matthew Bell,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,Mathieu Paulus,1,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,Andy Catteceur,1,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,Alexis Mandeville,1,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,Maxim Serruys,1,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,Michaël Deslypere,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,Cédric Mandeville,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,Yves Rongé,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,David Lehmann,1,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,Anthony Jacobs,1,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,Thomas Verdonck,0,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,Vincent Lanssens,1,T31/08\nOutdoor,T31/08,2026-08-31,Training,G2,Nicolas Ruzette,1,T31/08\nOutdoor,T14/09,2026-09-14,Training,G1,Jean-Michel Buess,0,T14/09\nOutdoor,T14/09,2026-09-14,Training,G1,Louis Lowagie,0,T14/09\nOutdoor,T14/09,2026-09-14,Training,G1,Frédéric Nemery,0,T14/09\nOutdoor,T14/09,2026-09-14,Training,G1,Christophe Van Maele,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G1,Thibault Marchand,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G1,Mathieu Cardinael,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G1,Xavier Pattyn,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G1,Alexander Hoogmartens,0,T14/09\nOutdoor,T14/09,2026-09-14,Training,G1,Pieter-Jan Bruneel,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G1,Pieter Beyne,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G1,Domagoj Cefko,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G1,Matthew Bell,0,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,Mathieu Paulus,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,Andy Catteceur,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,Alexis Mandeville,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,Maxim Serruys,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,Michaël Deslypere,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,Cédric Mandeville,0,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,Yves Rongé,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,David Lehmann,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,Anthony Jacobs,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,Thomas Verdonck,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,Vincent Lanssens,1,T14/09\nOutdoor,T14/09,2026-09-14,Training,G2,Nicolas Ruzette,0,T14/09\nOutdoor,T21/09,2026-09-21,Training,G1,Jean-Michel Buess,0,T21/09\nOutdoor,T21/09,2026-09-21,Training,G1,Louis Lowagie,0,T21/09\nOutdoor,T21/09,2026-09-21,Training,G1,Frédéric Nemery,0,T21/09\nOutdoor,T21/09,2026-09-21,Training,G1,Christophe Van Maele,1,T21/09\nOutdoor,T21/09,2026-09-21,Training,G1,Thibault Marchand,0,T21/09\nOutdoor,T21/09,2026-09-21,Training,G1,Mathieu Cardinael,1,T21/09\nOutdoor,T21/09,2026-09-21,Training,G1,Xavier Pattyn,1,T21/09\nOutdoor,T21/09,2026-09-21,Training,G1,Alexander Hoogmartens,1,T21/09\nOutdoor,T21/09,2026-09-21,Training,G1,Pieter-Jan Bruneel,1,T21/09\nOutdoor,T21/09,2026-09-21,Training,G1,Pieter Beyne,0,T21/09\nOutdoor,T21/09,2026-09-21,Training,G1,Domagoj Cefko,0,T21/09\nOutdoor,T21/09,2026-09-21,Training,G1,Matthew Bell,0,T21/09\nOutdoor,T28/09,2026-09-28,Training,G1,Jean-Michel Buess,0,T28/09\nOutdoor,T28/09,2026-09-28,Training,G1,Louis Lowagie,0,T28/09\nOutdoor,T28/09,2026-09-28,Training,G1,Frédéric Nemery,0,T28/09\nOutdoor,T28/09,2026-09-28,Training,G1,Christophe Van Maele,0,T28/09\nOutdoor,T28/09,2026-09-28,Training,G1,Thibault Marchand,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G1,Mathieu Cardinael,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G1,Xavier Pattyn,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G1,Alexander Hoogmartens,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G1,Pieter-Jan Bruneel,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G1,Pieter Beyne,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G1,Domagoj Cefko,0,T28/09\nOutdoor,T28/09,2026-09-28,Training,G1,Matthew Bell,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,Mathieu Paulus,0,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,Andy Catteceur,0,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,Alexis Mandeville,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,Maxim Serruys,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,Michaël Deslypere,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,Cédric Mandeville,0,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,Yves Rongé,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,David Lehmann,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,Anthony Jacobs,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,Thomas Verdonck,0,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,Vincent Lanssens,1,T28/09\nOutdoor,T28/09,2026-09-28,Training,G2,Nicolas Ruzette,1,T28/09\nOutdoor,T12/10,2026-10-12,Training,G1,Jean-Michel Buess,0,T12/10\nOutdoor,T12/10,2026-10-12,Training,G1,Louis Lowagie,0,T12/10\nOutdoor,T12/10,2026-10-12,Training,G1,Frédéric Nemery,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G1,Christophe Van Maele,0,T12/10\nOutdoor,T12/10,2026-10-12,Training,G1,Thibault Marchand,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G1,Mathieu Cardinael,0,T12/10\nOutdoor,T12/10,2026-10-12,Training,G1,Xavier Pattyn,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G1,Alexander Hoogmartens,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G1,Pieter-Jan Bruneel,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G1,Pieter Beyne,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G1,Domagoj Cefko,0,T12/10\nOutdoor,T12/10,2026-10-12,Training,G1,Matthew Bell,0,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,Mathieu Paulus,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,Andy Catteceur,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,Alexis Mandeville,0,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,Maxim Serruys,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,Michaël Deslypere,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,Cédric Mandeville,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,Yves Rongé,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,David Lehmann,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,Anthony Jacobs,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,Thomas Verdonck,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,Vincent Lanssens,1,T12/10\nOutdoor,T12/10,2026-10-12,Training,G2,Nicolas Ruzette,0,T12/10\nOutdoor,T26/10,2026-10-26,Training,G2,Mathieu Paulus,1,T26/10\nOutdoor,T26/10,2026-10-26,Training,G2,Andy Catteceur,1,T26/10\nOutdoor,T26/10,2026-10-26,Training,G2,Alexis Mandeville,0,T26/10\nOutdoor,T26/10,2026-10-26,Training,G2,Maxim Serruys,1,T26/10\nOutdoor,T26/10,2026-10-26,Training,G2,Michaël Deslypere,1,T26/10\nOutdoor,T26/10,2026-10-26,Training,G2,Cédric Mandeville,0,T26/10\nOutdoor,T26/10,2026-10-26,Training,G2,Yves Rongé,1,T26/10\nOutdoor,T26/10,2026-10-26,Training,G2,David Lehmann,1,T26/10\nOutdoor,T26/10,2026-10-26,Training,G2,Anthony Jacobs,0,T26/10\nOutdoor,T26/10,2026-10-26,Training,G2,Thomas Verdonck,0,T26/10\nOutdoor,T26/10,2026-10-26,Training,G2,Vincent Lanssens,1,T26/10\nOutdoor,T26/10,2026-10-26,Training,G2,Nicolas Ruzette,1,T26/10\nOutdoor,T02/11,2026-11-02,Training,G1,Jean-Michel Buess,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G1,Louis Lowagie,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G1,Frédéric Nemery,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G1,Christophe Van Maele,1,T02/11\nOutdoor,T02/11,2026-11-02,Training,G1,Thibault Marchand,1,T02/11\nOutdoor,T02/11,2026-11-02,Training,G1,Mathieu Cardinael,1,T02/11\nOutdoor,T02/11,2026-11-02,Training,G1,Xavier Pattyn,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G1,Alexander Hoogmartens,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G1,Pieter-Jan Bruneel,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G1,Pieter Beyne,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G1,Domagoj Cefko,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G1,Matthew Bell,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,Mathieu Paulus,1,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,Andy Catteceur,1,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,Alexis Mandeville,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,Maxim Serruys,1,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,Michaël Deslypere,1,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,Cédric Mandeville,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,Yves Rongé,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,David Lehmann,1,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,Anthony Jacobs,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,Thomas Verdonck,0,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,Vincent Lanssens,1,T02/11\nOutdoor,T02/11,2026-11-02,Training,G2,Nicolas Ruzette,0,T02/11\nOutdoor,T09/11,2026-11-09,Training,G1,Jean-Michel Buess,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G1,Louis Lowagie,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G1,Frédéric Nemery,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G1,Christophe Van Maele,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G1,Thibault Marchand,1,T09/11\nOutdoor,T09/11,2026-11-09,Training,G1,Mathieu Cardinael,1,T09/11\nOutdoor,T09/11,2026-11-09,Training,G1,Xavier Pattyn,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G1,Alexander Hoogmartens,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G1,Pieter-Jan Bruneel,1,T09/11\nOutdoor,T09/11,2026-11-09,Training,G1,Pieter Beyne,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G1,Domagoj Cefko,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G1,Matthew Bell,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,Mathieu Paulus,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,Andy Catteceur,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,Alexis Mandeville,1,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,Maxim Serruys,1,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,Michaël Deslypere,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,Cédric Mandeville,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,Yves Rongé,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,David Lehmann,1,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,Anthony Jacobs,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,Thomas Verdonck,0,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,Vincent Lanssens,1,T09/11\nOutdoor,T09/11,2026-11-09,Training,G2,Nicolas Ruzette,0,T09/11\nOutdoor,T16/11,2026-11-16,Training,G2,Mathieu Paulus,1,B16/11\nOutdoor,T16/11,2026-11-16,Training,G2,Andy Catteceur,0,B16/11\nOutdoor,T16/11,2026-11-16,Training,G2,Alexis Mandeville,0,B16/11\nOutdoor,T16/11,2026-11-16,Training,G2,Maxim Serruys,1,B16/11\nOutdoor,T16/11,2026-11-16,Training,G2,Michaël Deslypere,1,B16/11\nOutdoor,T16/11,2026-11-16,Training,G2,Cédric Mandeville,0,B16/11\nOutdoor,T16/11,2026-11-16,Training,G2,Yves Rongé,0,B16/11\nOutdoor,T16/11,2026-11-16,Training,G2,David Lehmann,1,B16/11\nOutdoor,T16/11,2026-11-16,Training,G2,Anthony Jacobs,1,B16/11\nOutdoor,T16/11,2026-11-16,Training,G2,Thomas Verdonck,0,B16/11\nOutdoor,T16/11,2026-11-16,Training,G2,Vincent Lanssens,1,B16/11\nOutdoor,T16/11,2026-11-16,Training,G2,Nicolas Ruzette,1,B16/11\nOutdoor,O1,2026-09-07,Match,G1,Jean-Michel Buess,1,B07/09\nOutdoor,O1,2026-09-07,Match,G1,Louis Lowagie,0,B07/09\nOutdoor,O1,2026-09-07,Match,G1,Frédéric Nemery,1,B07/09\nOutdoor,O1,2026-09-07,Match,G1,Christophe Van Maele,1,B07/09\nOutdoor,O1,2026-09-07,Match,G1,Thibault Marchand,1,B07/09\nOutdoor,O1,2026-09-07,Match,G1,Mathieu Cardinael,1,B07/09\nOutdoor,O1,2026-09-07,Match,G1,Xavier Pattyn,1,B07/09\nOutdoor,O1,2026-09-07,Match,G1,Alexander Hoogmartens,0,B07/09\nOutdoor,O1,2026-09-07,Match,G1,Pieter-Jan Bruneel,1,B07/09\nOutdoor,O1,2026-09-07,Match,G1,Pieter Beyne,0,B07/09\nOutdoor,O1,2026-09-07,Match,G1,Domagoj Cefko,1,B07/09\nOutdoor,O1,2026-09-07,Match,G1,Matthew Bell,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,Mathieu Paulus,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,Andy Catteceur,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,Alexis Mandeville,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,Maxim Serruys,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,Michaël Deslypere,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,Cédric Mandeville,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,Yves Rongé,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,David Lehmann,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,Anthony Jacobs,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,Thomas Verdonck,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,Vincent Lanssens,1,B07/09\nOutdoor,O2,2026-09-07,Match,G2,Nicolas Ruzette,1,B07/09\nOutdoor,O3,2026-09-21,Match,G2,Mathieu Paulus,1,B21/09\nOutdoor,O3,2026-09-21,Match,G2,Andy Catteceur,1,B21/09\nOutdoor,O3,2026-09-21,Match,G2,Alexis Mandeville,0,B21/09\nOutdoor,O3,2026-09-21,Match,G2,Maxim Serruys,1,B21/09\nOutdoor,O3,2026-09-21,Match,G2,Michaël Deslypere,1,B21/09\nOutdoor,O3,2026-09-21,Match,G2,Cédric Mandeville,1,B21/09\nOutdoor,O3,2026-09-21,Match,G2,Yves Rongé,1,B21/09\nOutdoor,O3,2026-09-21,Match,G2,David Lehmann,1,B21/09\nOutdoor,O3,2026-09-21,Match,G2,Anthony Jacobs,0,B21/09\nOutdoor,O3,2026-09-21,Match,G2,Thomas Verdonck,1,B21/09\nOutdoor,O3,2026-09-21,Match,G2,Vincent Lanssens,1,B21/09\nOutdoor,O3,2026-09-21,Match,G2,Nicolas Ruzette,1,B21/09\nOutdoor,O4,2026-10-05,Match,G1,Jean-Michel Buess,1,B05/10G1\nOutdoor,O4,2026-10-05,Match,G1,Louis Lowagie,0,B05/10G1\nOutdoor,O4,2026-10-05,Match,G1,Frédéric Nemery,1,B05/10G1\nOutdoor,O4,2026-10-05,Match,G1,Christophe Van Maele,1,B05/10G1\nOutdoor,O4,2026-10-05,Match,G1,Thibault Marchand,1,B05/10G1\nOutdoor,O4,2026-10-05,Match,G1,Mathieu Cardinael,1,B05/10G1\nOutdoor,O4,2026-10-05,Match,G1,Xavier Pattyn,1,B05/10G1\nOutdoor,O4,2026-10-05,Match,G1,Alexander Hoogmartens,1,B05/10G1\nOutdoor,O4,2026-10-05,Match,G1,Pieter-Jan Bruneel,1,B05/10G1\nOutdoor,O4,2026-10-05,Match,G1,Pieter Beyne,1,B05/10G1\nOutdoor,O4,2026-10-05,Match,G1,Domagoj Cefko,0,B05/10G1\nOutdoor,O4,2026-10-05,Match,G1,Matthew Bell,1,B05/10G1\nOutdoor,O5,2026-10-05,Match,G2,Mathieu Paulus,1,B05/10G2\nOutdoor,O5,2026-10-05,Match,G2,Andy Catteceur,1,B05/10G2\nOutdoor,O5,2026-10-05,Match,G2,Alexis Mandeville,1,B05/10G2\nOutdoor,O5,2026-10-05,Match,G2,Maxim Serruys,1,B05/10G2\nOutdoor,O5,2026-10-05,Match,G2,Michaël Deslypere,1,B05/10G2\nOutdoor,O5,2026-10-05,Match,G2,Cédric Mandeville,1,B05/10G2\nOutdoor,O5,2026-10-05,Match,G2,Yves Rongé,1,B05/10G2\nOutdoor,O5,2026-10-05,Match,G2,David Lehmann,1,B05/10G2\nOutdoor,O5,2026-10-05,Match,G2,Anthony Jacobs,1,B05/10G2\nOutdoor,O5,2026-10-05,Match,G2,Thomas Verdonck,1,B05/10G2\nOutdoor,O5,2026-10-05,Match,G2,Vincent Lanssens,1,B05/10G2\nOutdoor,O5,2026-10-05,Match,G2,Nicolas Ruzette,0,B05/10G2\nOutdoor,O6,2026-10-19,Match,G1,Jean-Michel Buess,1,B19/10G1\nOutdoor,O6,2026-10-19,Match,G1,Louis Lowagie,0,B19/10G1\nOutdoor,O6,2026-10-19,Match,G1,Frédéric Nemery,1,B19/10G1\nOutdoor,O6,2026-10-19,Match,G1,Christophe Van Maele,1,B19/10G1\nOutdoor,O6,2026-10-19,Match,G1,Thibault Marchand,1,B19/10G1\nOutdoor,O6,2026-10-19,Match,G1,Mathieu Cardinael,1,B19/10G1\nOutdoor,O6,2026-10-19,Match,G1,Xavier Pattyn,1,B19/10G1\nOutdoor,O6,2026-10-19,Match,G1,Alexander Hoogmartens,1,B19/10G1\nOutdoor,O6,2026-10-19,Match,G1,Pieter-Jan Bruneel,1,B19/10G1\nOutdoor,O6,2026-10-19,Match,G1,Pieter Beyne,1,B19/10G1\nOutdoor,O6,2026-10-19,Match,G1,Domagoj Cefko,1,B19/10G1\nOutdoor,O6,2026-10-19,Match,G1,Matthew Bell,1,B19/10G1\nOutdoor,O7,2026-10-19,Match,G2,Mathieu Paulus,1,B19/10G2\nOutdoor,O7,2026-10-19,Match,G2,Andy Catteceur,1,B19/10G2\nOutdoor,O7,2026-10-19,Match,G2,Alexis Mandeville,1,B19/10G2\nOutdoor,O7,2026-10-19,Match,G2,Maxim Serruys,1,B19/10G2\nOutdoor,O7,2026-10-19,Match,G2,Michaël Deslypere,1,B19/10G2\nOutdoor,O7,2026-10-19,Match,G2,Cédric Mandeville,1,B19/10G2\nOutdoor,O7,2026-10-19,Match,G2,Yves Rongé,1,B19/10G2\nOutdoor,O7,2026-10-19,Match,G2,David Lehmann,1,B19/10G2\nOutdoor,O7,2026-10-19,Match,G2,Anthony Jacobs,1,B19/10G2\nOutdoor,O7,2026-10-19,Match,G2,Thomas Verdonck,0,B19/10G2\nOutdoor,O7,2026-10-19,Match,G2,Vincent Lanssens,0,B19/10G2\nOutdoor,O7,2026-10-19,Match,G2,Nicolas Ruzette,0,B19/10G2\nOutdoor,O8,2026-10-26,Match,G1,Jean-Michel Buess,1,B26/10G1\nOutdoor,O8,2026-10-26,Match,G1,Louis Lowagie,0,B26/10G1\nOutdoor,O8,2026-10-26,Match,G1,Frédéric Nemery,1,B26/10G1\nOutdoor,O8,2026-10-26,Match,G1,Christophe Van Maele,1,B26/10G1\nOutdoor,O8,2026-10-26,Match,G1,Thibault Marchand,0,B26/10G1\nOutdoor,O8,2026-10-26,Match,G1,Mathieu Cardinael,1,B26/10G1\nOutdoor,O8,2026-10-26,Match,G1,Xavier Pattyn,1,B26/10G1\nOutdoor,O8,2026-10-26,Match,G1,Alexander Hoogmartens,0,B26/10G1\nOutdoor,O8,2026-10-26,Match,G1,Pieter-Jan Bruneel,1,B26/10G1\nOutdoor,O8,2026-10-26,Match,G1,Pieter Beyne,1,B26/10G1\nOutdoor,O8,2026-10-26,Match,G1,Domagoj Cefko,1,B26/10G1\nOutdoor,O8,2026-10-26,Match,G1,Matthew Bell,1,B26/10G1\nOutdoor,O9,2026-11-16,Match,G1,Jean-Michel Buess,1,B16/11\nOutdoor,O9,2026-11-16,Match,G1,Louis Lowagie,0,B16/11\nOutdoor,O9,2026-11-16,Match,G1,Frédéric Nemery,1,B16/11\nOutdoor,O9,2026-11-16,Match,G1,Christophe Van Maele,1,B16/11\nOutdoor,O9,2026-11-16,Match,G1,Thibault Marchand,1,B16/11\nOutdoor,O9,2026-11-16,Match,G1,Mathieu Cardinael,1,B16/11\nOutdoor,O9,2026-11-16,Match,G1,Xavier Pattyn,1,B16/11\nOutdoor,O9,2026-11-16,Match,G1,Alexander Hoogmartens,1,B16/11\nOutdoor,O9,2026-11-16,Match,G1,Pieter-Jan Bruneel,1,B16/11\nOutdoor,O9,2026-11-16,Match,G1,Pieter Beyne,1,B16/11\nOutdoor,O9,2026-11-16,Match,G1,Domagoj Cefko,1,B16/11\nOutdoor,O9,2026-11-16,Match,G1,Matthew Bell,1,B16/11\nOutdoor,O10,2026-11-30,Match,G1,Jean-Michel Buess,1,B30/11G1\nOutdoor,O10,2026-11-30,Match,G1,Louis Lowagie,0,B30/11G1\nOutdoor,O10,2026-11-30,Match,G1,Frédéric Nemery,1,B30/11G1\nOutdoor,O10,2026-11-30,Match,G1,Christophe Van Maele,1,B30/11G1\nOutdoor,O10,2026-11-30,Match,G1,Thibault Marchand,1,B30/11G1\nOutdoor,O10,2026-11-30,Match,G1,Mathieu Cardinael,1,B30/11G1\nOutdoor,O10,2026-11-30,Match,G1,Xavier Pattyn,1,B30/11G1\nOutdoor,O10,2026-11-30,Match,G1,Alexander Hoogmartens,1,B30/11G1\nOutdoor,O10,2026-11-30,Match,G1,Pieter-Jan Bruneel,1,B30/11G1\nOutdoor,O10,2026-11-30,Match,G1,Pieter Beyne,1,B30/11G1\nOutdoor,O10,2026-11-30,Match,G1,Domagoj Cefko,0,B30/11G1\nOutdoor,O10,2026-11-30,Match,G1,Matthew Bell,0,B30/11G1\nOutdoor,O11,2026-11-30,Match,G2,Mathieu Paulus,1,B30/11G2\nOutdoor,O11,2026-11-30,Match,G2,Andy Catteceur,1,B30/11G2\nOutdoor,O11,2026-11-30,Match,G2,Alexis Mandeville,1,B30/11G2\nOutdoor,O11,2026-11-30,Match,G2,Maxim Serruys,1,B30/11G2\nOutdoor,O11,2026-11-30,Match,G2,Michaël Deslypere,1,B30/11G2\nOutdoor,O11,2026-11-30,Match,G2,Cédric Mandeville,1,B30/11G2\nOutdoor,O11,2026-11-30,Match,G2,Yves Rongé,1,B30/11G2\nOutdoor,O11,2026-11-30,Match,G2,David Lehmann,1,B30/11G2\nOutdoor,O11,2026-11-30,Match,G2,Anthony Jacobs,1,B30/11G2\nOutdoor,O11,2026-11-30,Match,G2,Thomas Verdonck,1,B30/11G2\nOutdoor,O11,2026-11-30,Match,G2,Vincent Lanssens,1,B30/11G2\nOutdoor,O11,2026-11-30,Match,G2,Nicolas Ruzette,1,B30/11G2\nOutdoor,TB,2026-11-23,Teambuilding,G1,Jean-Michel Buess,1,\nOutdoor,TB,2026-11-23,Teambuilding,G1,Louis Lowagie,0,\nOutdoor,TB,2026-11-23,Teambuilding,G1,Frédéric Nemery,0,\nOutdoor,TB,2026-11-23,Teambuilding,G1,Christophe Van Maele,1,\nOutdoor,TB,2026-11-23,Teambuilding,G1,Thibault Marchand,1,\nOutdoor,TB,2026-11-23,Teambuilding,G1,Mathieu Cardinael,1,\nOutdoor,TB,2026-11-23,Teambuilding,G1,Xavier Pattyn,1,\nOutdoor,TB,2026-11-23,Teambuilding,G1,Alexander Hoogmartens,1,\nOutdoor,TB,2026-11-23,Teambuilding,G1,Pieter-Jan Bruneel,1,\nOutdoor,TB,2026-11-23,Teambuilding,G1,Pieter Beyne,1,\nOutdoor,TB,2026-11-23,Teambuilding,G1,Domagoj Cefko,1,\nOutdoor,TB,2026-11-23,Teambuilding,G1,Matthew Bell,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,Mathieu Paulus,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,Andy Catteceur,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,Alexis Mandeville,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,Maxim Serruys,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,Michaël Deslypere,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,Cédric Mandeville,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,Yves Rongé,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,David Lehmann,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,Anthony Jacobs,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,Thomas Verdonck,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,Vincent Lanssens,1,\nOutdoor,TB,2026-11-23,Teambuilding,G2,Nicolas Ruzette,1,\nOutdoor,TB,2026-11-23,Teambuilding,,Laurens Oversier,1,\n", "bar": "seizoen,bar_id,datum,soort,ploeg,bedrag\nOutdoor,T17/08,2026-08-17,Training,G1+G2,79.4\nOutdoor,T24/08,2026-08-24,Training,G1+G2,59.8\nOutdoor,T31/08,2026-08-31,Training,G1+G2,164.6\nOutdoor,T14/09,2026-09-14,Training,G1+G2,185\nOutdoor,T21/09,2026-09-21,Training,G1,42\nOutdoor,T28/09,2026-09-28,Training,G1+G2,122\nOutdoor,T12/10,2026-10-12,Training,G1+G2,215.5\nOutdoor,T26/10,2026-10-26,Training,G2,\nOutdoor,T02/11,2026-11-02,Training,G1+G2,95\nOutdoor,T09/11,2026-11-09,Training,G1+G2,112\nOutdoor,B16/11,2026-11-16,Gemengd,G1+G2,178.5\nOutdoor,B07/09,2026-09-07,Thuis,G1+G2,276\nOutdoor,B21/09,2026-09-21,Uit,G2,163\nOutdoor,B05/10G1,2026-10-05,Uit,G1,38.3\nOutdoor,B05/10G2,2026-10-05,Thuis,G2,272\nOutdoor,B19/10G1,2026-10-19,Thuis,G1,103\nOutdoor,B19/10G2,2026-10-19,Uit,G2,\nOutdoor,B26/10G1,2026-10-26,Uit,G1,116.8\nOutdoor,B30/11G1,2026-11-30,Uit,G1,79\nOutdoor,B30/11G2,2026-11-30,Thuis,G2,103\n", "teambuilding": "seizoen,datum,dranken,eten\nOutdoor,2026-11-23,669.3,412.6\n", "programma": "seizoen,id,datum,uur,ploeg,thuis,uit,plaats,locatie,opmerking\nOutdoor,P01,2027-03-01,20:30,G1,Rapid G1,Brugge G1,Rapid,Uit,\nOutdoor,P02,2027-03-01,20:30,G2,Herakles G1,Brugge G2,Herakles,Uit,\nOutdoor,P03,2027-03-15,20:30,G1,Brugge G1,Merode G1,Brugge,Thuis,\nOutdoor,P04,2027-03-15,20:30,G2,Brugge G2,Gantoise G1,Brugge,Thuis,\nOutdoor,P05,2027-03-22,20:30,G2,Dragons G2,Brugge G2,Dragons,Uit,Inhaalwedstrijd (uitgesteld)\nOutdoor,P06,2027-04-05,20:30,G1,Brugge G1,Herakles G3,Brugge,Thuis,\nOutdoor,P07,2027-04-05,20:30,G2,Rapid G1,Brugge G2,Rapid,Uit,\nOutdoor,P08,2027-04-19,20:30,G1,Dragons G2,Brugge G1,Dragons,Uit,\nOutdoor,P09,2027-04-19,20:30,G2,Brugge G2,Merode G1,Brugge,Thuis,\nOutdoor,P10,2027-05-03,20:30,G1+G2,Brugge G1,Brugge G2,Brugge,Thuis,Clubderby\nOutdoor,P11,2027-05-24,20:30,G1,Herakles G1,Brugge G1,Herakles,Uit,\nOutdoor,P12,2027-05-24,20:30,G2,Brugge G2,Dragons G2,Brugge,Thuis,\nOutdoor,P13,2027-06-07,20:30,G1,Brugge G1,Gantoise G1,Brugge,Thuis,\nOutdoor,P14,2027-06-07,20:30,G2,Herakles G3,Brugge G2,Herakles,Uit,\n", "kas": "datum,saldo,bron\n2026-12-08,606.00,ING-rekening Hockey Mannen Brugge (screenshot 08/12/2026 16:06)\n", "meters": "bijnaam,speler,open,betaald,tegoed,redenen,opmerking\nCardi,Mathieu Cardinael,2,1,0,P,\nMarchand,Thibault Marchand,2,1,0,P,\nAndy,Andy Catteceur,3,1,0,P;TL,\nFlex,Alexis Mandeville,4,2,0,P;P,\nMitch,Michaël Deslypere,2,0,0,,\nNico,Nicolas Ruzette,2,0,0,TL;TL,\nPeach,Pieter-Jan Bruneel,1,0,0,TL,\nMousti,Mathieu Paulus,1,0,0,TL,\nYves,Yves Rongé,0,0,1,,Potje voorgeschoten\n", "klassement": "seizoen,rang,ploeg,gespeeld,winst,gelijk,verlies,punten,saldo\nOutdoor,1,Brugge G1,6,5,1,0,16,22\nOutdoor,2,Brugge G2,5,3,2,0,11,24\nOutdoor,3,Merode G1,6,3,0,3,9,2\nOutdoor,4,Herakles G1,6,2,2,2,8,9\nOutdoor,5,Herakles G3,5,2,2,1,8,6\nOutdoor,6,Dragons G2,5,2,1,2,7,-8\nOutdoor,7,Gantoise G1,5,0,2,3,2,-8\nOutdoor,8,Rapid G1,6,0,0,6,0,-47\n"};</script>
+<script>// Kleine vervanger voor de dashboard-runtime, zodat de pagina los kan draaien.
+(function () {
+  const RAW = window.KHCB_DATA || {};
+  const DATA = {};
+  Object.keys(RAW).forEach((id) => {
+    const rows = d3.csvParse(RAW[id].trim());
+    rows.forEach((r) => Object.keys(r).forEach((k) => { if (r[k] === '') r[k] = null; }));
+    DATA[id] = rows;
+  });
+  const calcs = {}, draws = {}, onDatas = [];
+  const DEFAULTS = {seizoen: 'Outdoor'};
+  let params = Object.assign({}, DEFAULTS);
+  let memo = {};
+
+  function data(id) {
+    if (DATA[id]) return {status: 'ok', data: DATA[id], columns: DATA[id].columns, meta: {}};
+    if (calcs[id]) {
+      if (!(id in memo)) {
+        memo[id] = null;
+        try {
+          const ins = calcs[id].inputs.map((i) => data(i).data || []);
+          memo[id] = calcs[id].fn(...ins);
+        } catch (e) { console.error('calc', id, e); memo[id] = undefined; }
+      }
+      return memo[id] === undefined ? {status: 'error', data: null} : {status: 'ok', data: memo[id], meta: {}};
+    }
+    return {status: 'missing', data: []};
+  }
+  function runDraw(name) {
+    const d = draws[name];
+    if (!d) return;
+    document.querySelectorAll(`[data-draw="${name}"]`).forEach((el) => {
+      if (el.closest('[hidden]')) return;
+      try { d(el); } catch (e) { console.error('draw', name, e); }
+    });
+  }
+  function render() {
+    memo = {};
+    onDatas.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+    Object.keys(draws).forEach(runDraw);
+  }
+  let pending = false;
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; render(); }); } }
+
+  window.dash = {
+    data,
+    calc(id, def) { calcs[id] = def; },
+    loader() {},
+    draw(name, fn) {
+      if (fn === undefined) { memo = {}; runDraw(name); return; }
+      draws[name] = typeof fn === 'function' ? fn : (el) => fn.update(el, fn.mount(el));
+      schedule();
+    },
+    onData(fn) { onDatas.push(fn); schedule(); },
+    params() { return params; },
+    setParams(o) { Object.assign(params, o); schedule(); },
+    resetParams() { params = Object.assign({}, DEFAULTS); schedule(); },
+    setLink() {},
+    refresh() {},
+    colors: ['var(--kh-red)', 'var(--kh-g2)']
+  };
+  let w = window.innerWidth;
+  window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; schedule(); } });
+})();
+</script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+.kh{--kh-red:#C1121C;--kh-blue:#1D1E33;--kh-g1:#C1121C;--kh-g2:color-mix(in srgb,#1D1E33 62%,var(--color-fg) 38%);font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.kh *{box-sizing:border-box}
+.kh-hero{position:relative;overflow:hidden;background:var(--kh-blue);color:#fff;border-radius:var(--cds-radius);padding:var(--cds-pad-xl) var(--cds-pad-xl) var(--cds-pad-lg)}
+.kh-hero{--kh-band:min(220px,30%);--kh-streep:min(26px,5%);padding-right:calc(var(--kh-band) + var(--kh-streep) + 8px)}
+.kh-hero::before{content:"";position:absolute;right:-60px;top:-40px;bottom:-40px;width:var(--kh-band);background:var(--kh-red);transform:skewX(-20deg);opacity:.95}
+.kh-hero::after{content:"";position:absolute;right:calc(var(--kh-band) - 50px);top:-40px;bottom:-40px;width:var(--kh-streep);background:#fff;transform:skewX(-20deg);opacity:.9}
+.kh-hero .kh-title{max-width:none}
+.kh-hero>*{position:relative;z-index:1}
+.kh-kicker{font-size:var(--cds-font-size-caption);letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#ffb3b7}
+.kh-title{margin:4px 0 0;font-size:clamp(26px,5vw,40px);line-height:1.05;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;max-width:75%}
+.kh-lead{margin:var(--cds-gap-md) 0 0;max-width:62ch;font-size:var(--cds-font-size-body);line-height:1.55;color:#e6e7f2}
+.kh-lead b{color:#fff}
+.kh-season{display:inline-flex;margin-top:var(--cds-gap-lg);border:2px solid #fff;border-radius:999px;overflow:hidden}
+.kh-season button{all:unset;cursor:pointer;padding:6px 18px;font-weight:800;font-size:var(--cds-font-size-caption);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.kh-season button[aria-pressed="true"]{background:#fff;color:var(--kh-blue)}
+.kh-season button:focus-visible{outline:2px solid var(--kh-red);outline-offset:-4px}
+.kh-empty{border:2px dashed var(--kh-red);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);margin:0}
+.kh-h2{display:flex;align-items:center;gap:10px;margin:0 0 var(--cds-gap-md);font-size:var(--cds-font-size-heading);font-weight:800;text-transform:uppercase;font-style:italic;letter-spacing:.02em}
+.kh-h2::before{content:"";width:6px;height:1.1em;background:var(--kh-red);transform:skewX(-15deg)}
+.kh-sub{margin:-6px 0 var(--cds-gap-md);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.kh-teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--cds-gap-lg)}
+.kh-team{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden}
+.kh-team-head{display:flex;justify-content:space-between;align-items:baseline;padding:var(--cds-pad-md) var(--cds-pad-lg);color:#fff;background:var(--kh-red)}
+.kh-team.g2 .kh-team-head{background:var(--kh-blue)}
+.kh-team-name{font-size:28px;font-weight:900;font-style:italic}
+.kh-team-pts{font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.1em}
+.kh-team-pts b{font-size:28px;font-weight:900;letter-spacing:0;margin-right:4px}
+.kh-team-body{padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+.kh-wgv{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--cds-gap-sm);text-align:center}
+.kh-wgv div{border-radius:6px;padding:8px 4px;background:var(--color-bg)}
+.kh-wgv b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.kh-wgv span,.kh-stat span{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.06em}
+.kh-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--cds-gap-sm) var(--cds-gap-lg)}
+.kh-stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--color-border-line);padding-bottom:4px}
+.kh-stat b{font-variant-numeric:tabular-nums;font-weight:700}
+.kh-form{display:flex;gap:4px;flex-wrap:wrap;min-height:26px}
+.kh-chip{width:26px;height:26px;display:grid;place-items:center;border-radius:4px;font-weight:800;font-size:12px;color:#fff;transform:skewX(-8deg)}
+.kh-chip.W{background:var(--color-ok)}.kh-chip.G{background:var(--color-fg-muted)}.kh-chip.V{background:var(--color-bad)}
+.kh-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.kh-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-lg)}
+.kh-chart{position:relative;min-height:240px}
+.kh-chart svg{display:block;width:100%;overflow:visible}
+.kh-chart .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.kh-chart .axis path,.kh-chart .axis line{stroke:var(--cds-chart-axis)}
+.kh-chart .grid line{stroke:var(--cds-chart-grid)}
+.kh-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 9px;font-size:var(--cds-font-size-caption);line-height:1.4;white-space:nowrap;z-index:5}
+.kh-tip small{color:var(--cds-text-secondary)}
+.kh-legend{display:flex;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.kh-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px}
+.kh-sw1{background:var(--kh-g1)}.kh-sw2{background:var(--kh-g2)}.kh-sw0{border:1.5px dashed var(--color-fg-muted)}
+.kh-legend i.kh-swl{height:2px;width:16px;background:var(--color-fg);vertical-align:3px;border-radius:1px}
+.kh-legend{flex-wrap:wrap}
+.kh-bars{display:flex;flex-direction:column;gap:6px;min-height:200px}
+.kh-barrow{display:grid;grid-template-columns:22px minmax(150px,3fr) minmax(70px,2fr);align-items:center;gap:8px;font-size:var(--cds-font-size-body)}
+.kh-barrow .rk{font-weight:800;color:var(--color-fg-muted);font-variant-numeric:tabular-nums;text-align:right}
+.kh-barrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kh-track{display:flex;align-items:center;gap:6px}
+.kh-fill{height:16px;border-radius:2px 4px 4px 2px;transform:skewX(-12deg);min-width:3px}
+.kh-fill.G1{background:var(--kh-g1)}.kh-fill.G2{background:var(--kh-g2)}
+.kh-track b{font-variant-numeric:tabular-nums}
+.kh-tag{font-size:10px;font-weight:800;padding:1px 5px;border-radius:3px;color:#fff;margin-left:4px;vertical-align:1px}
+.kh-tag.G1{background:var(--kh-red)}.kh-tag.G2{background:var(--kh-blue)}
+.kh-next{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:8px 10px;border-left:4px solid var(--kh-red);background:var(--color-bg);border-radius:4px;font-size:var(--cds-font-size-body);min-height:38px}
+.kh-next .lbl{font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.08em;color:var(--color-fg-muted);font-weight:700}
+.kh-next .wanneer{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.kh-ha{font-size:10px;font-weight:800;padding:1px 5px;border-radius:3px;background:var(--color-border-line);text-transform:uppercase}
+.kh-kpi.kh-kas{background:var(--kh-blue);border-color:var(--kh-blue);border-left-color:var(--kh-red);color:#fff}
+.kh-kpi.kh-kas span,.kh-kpi.kh-kas small{color:#c9cbe0}
+.kh-x{color:var(--kh-red);font-weight:900}
+.kh-bars-compact{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px 24px;min-height:120px}
+.kh-bars-compact .kh-barrow{font-size:12px;grid-template-columns:18px minmax(120px,1.4fr) 1fr;gap:6px}
+.kh-bars-compact .kh-fill{height:9px}
+.kh-bars-compact .kh-track{gap:4px}
+.kh-bars-compact .kh-track small{color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.kh-stand tr.eigen td{font-weight:800;color:var(--kh-red)}
+.kh-stand tr.eigen td:first-child{box-shadow:inset 4px 0 0 var(--kh-red)}
+.kh-stand td.pt{font-weight:800}
+.kh-club{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:10px;font-weight:400!important;font-style:normal;margin-right:8px;vertical-align:middle;letter-spacing:.02em}
+.kh-dial-card{display:flex;flex-direction:column;align-items:center}
+.kh-dial{width:100%;max-width:300px;min-height:130px}
+.kh-dial svg{display:block;width:100%;height:auto}
+.kh-dial text{font-family:var(--font-anthropic-sans);font-variant-numeric:tabular-nums}
+.kh-dial-val{text-align:center;margin-top:-6px}
+.kh-dial-val b{display:block;font-size:30px;font-weight:900;font-style:italic;color:var(--kh-red);line-height:1}
+.kh-dial-val span{font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.08em;color:var(--color-fg-muted)}
+.kh-mannekes{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--cds-gap-md);min-height:56px}
+.kh-mannekes svg{width:24px;height:40px;display:block}
+.kh-nick{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-style:italic;line-height:1.2}
+.kh-meters{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;min-height:80px}
+.kh-meter{border:1px solid var(--color-border-line);border-left:4px solid var(--kh-red);border-radius:5px;padding:5px 8px;background:var(--color-bg);display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px}
+.kh-meter .kh-meter-top{grid-column:1 / -1}
+.kh-meter-naam{font-size:13px!important;letter-spacing:.01em}
+.kh-meter-ico{font-size:14px!important;min-height:16px!important;gap:1px!important}
+.kh-meter .kh-chips{justify-content:flex-end}
+.kh-meter.vrij{border-left-color:var(--color-ok)}
+.kh-meter.vrij{border-top-color:var(--color-ok)}
+.kh-meter-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kh-meter-naam{font-weight:800;font-style:italic;font-size:17px;text-transform:uppercase}
+.kh-meter-echt{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.kh-meter-tel{font-variant-numeric:tabular-nums;font-weight:800;color:var(--kh-red);white-space:nowrap}
+.kh-meter.vrij .kh-meter-tel{color:var(--color-ok)}
+.kh-meter-ico{display:flex;flex-wrap:wrap;gap:3px;font-size:20px;line-height:1;min-height:22px}
+.kh-meter-ico .x{color:var(--kh-red);font-weight:900}
+.kh-meter-ico .bier.leeg,.kh-bier-grijs{filter:grayscale(1);opacity:.4}
+.kh-chips{display:flex;flex-wrap:wrap;gap:4px}
+.kh-chip2{font-size:10px;font-weight:800;padding:1px 6px;border-radius:3px;border:1px solid var(--color-border-line);color:var(--color-fg-muted)}
+.kh-rol{font-size:10px;font-weight:800;padding:0 5px;border-radius:3px;border:1.5px solid var(--kh-red);color:var(--kh-red);margin-left:6px;vertical-align:1px}
+.kh-toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.kh-pill{all:unset;cursor:pointer;padding:4px 12px;border-radius:999px;border:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kh-pill[aria-pressed="true"]{background:var(--kh-red);border-color:var(--kh-red);color:#fff}
+.kh-pill:focus-visible{outline:2px solid var(--kh-red);outline-offset:2px}
+.kh-tablewrap{overflow-x:auto}
+.kh-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.kh-table th{text-align:left;font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.06em;color:var(--color-fg-muted);border-bottom:2px solid var(--kh-red);padding:6px 8px;white-space:nowrap}
+.kh-table th.n,.kh-table td.n{text-align:right}
+.kh-table th[data-sort]{cursor:pointer}
+.kh-table th[aria-sort]{color:var(--color-fg)}
+.kh-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.kh-res{display:inline-block;min-width:58px;text-align:center;font-weight:800;font-size:12px;padding:2px 6px;border-radius:3px;color:#fff;text-transform:uppercase}
+.kh-res.Winst{background:var(--color-ok)}.kh-res.Gelijk{background:var(--color-fg-muted)}.kh-res.Verlies{background:var(--color-bad)}
+.kh-mini{display:inline-block;width:46px;height:6px;border-radius:3px;background:var(--color-border-line);margin-left:6px;vertical-align:middle;overflow:hidden}
+.kh-mini i{display:block;height:100%;background:var(--kh-red)}
+.kh-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
+.kh-kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-left:5px solid var(--kh-red);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg)}
+.kh-kpi span{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.06em}
+.kh-kpi b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.kh-kpi small{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.kh-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0}
+.kh-open{margin:0;padding-left:1.2em}
+.kh details summary{cursor:pointer;font-weight:700}
+.kh details p,.kh details li{color:var(--color-fg-muted);font-size:var(--cds-font-size-body);line-height:1.5}
+</style>
+
+<div class="kh">
+  <header class="kh-hero" id="top">
+    <div class="kh-kicker">KHCB Gents · Seizoen 2026–2027</div>
+    <h1 class="kh-title">G1 &amp; G2 Tracker</h1>
+    <p class="kh-lead" id="samenvatting">G1 staat op <b data-draw="kpi" data-source="ploegstats" data-field="punten" data-where="ploeg=G1" data-fmt="int">—</b> punten uit <b data-draw="kpi" data-source="ploegstats" data-field="gespeeld" data-where="ploeg=G1" data-fmt="int">—</b> wedstrijden, G2 op <b data-draw="kpi" data-source="ploegstats" data-field="punten" data-where="ploeg=G2" data-fmt="int">—</b> uit <b data-draw="kpi" data-source="ploegstats" data-field="gespeeld" data-where="ploeg=G2" data-fmt="int">—</b>. Topscorer is <b data-draw="topnaam">—</b> met <b data-draw="topgoals" data-source="spelerstats" data-field="goals">—</b> goals.</p>
+    <div class="kh-season" role="group" aria-label="Seizoen">
+      <button type="button" data-seizoen="Outdoor" aria-pressed="true">Outdoor</button>
+      <button type="button" data-seizoen="Indoor" aria-pressed="false">Indoor</button>
+    </div>
+  </header>
+
+  <p class="kh-empty" id="indoor-leeg" hidden>Voor dit seizoen zijn nog geen gegevens ingevoerd. Zodra de indoor-uitslagen, goals, MOTM-stemmen, aanwezigheden en baruitgaven beschikbaar zijn, verschijnen ze hier naast outdoor.</p>
+
+  <section id="ploegen">
+    <h2 class="kh-h2">Ploegen</h2>
+    <div class="kh-teams">
+      <article class="kh-team g1" id="team-g1">
+        <div class="kh-team-head"><span class="kh-team-name">G1</span><span class="kh-team-pts"><b data-draw="kpi" data-source="ploegstats" data-field="punten" data-where="ploeg=G1" data-fmt="int">—</b>punten</span></div>
+        <div class="kh-team-body">
+          <div class="kh-wgv">
+            <div><b data-draw="kpi" data-source="ploegstats" data-field="winst" data-where="ploeg=G1" data-fmt="int">—</b><span>Winst</span></div>
+            <div><b data-draw="kpi" data-source="ploegstats" data-field="gelijk" data-where="ploeg=G1" data-fmt="int">—</b><span>Gelijk</span></div>
+            <div><b data-draw="kpi" data-source="ploegstats" data-field="verlies" data-where="ploeg=G1" data-fmt="int">—</b><span>Verlies</span></div>
+          </div>
+          <div class="kh-form" data-draw="vorm" data-ploeg="G1" data-source="uitslagen" aria-label="Vorm G1"></div>
+          <div class="kh-next" data-draw="volgende" data-ploeg="G1" data-source="programma"></div>
+          <div class="kh-stats">
+            <div class="kh-stat"><span>Doelsaldo</span><b data-draw="kpi" data-source="ploegstats" data-field="saldo" data-where="ploeg=G1" data-fmt="signed">—</b></div>
+            <div class="kh-stat"><span>Goals</span><b data-draw="kpi" data-source="ploegstats" data-field="score" data-where="ploeg=G1" data-fmt="text">—</b></div>
+            <div class="kh-stat"><span>Gem. voor</span><b data-draw="kpi" data-source="ploegstats" data-field="gem_voor" data-where="ploeg=G1" data-fmt="dec1">—</b></div>
+            <div class="kh-stat"><span>Gem. tegen</span><b data-draw="kpi" data-source="ploegstats" data-field="gem_tegen" data-where="ploeg=G1" data-fmt="dec1">—</b></div>
+            <div class="kh-stat"><span>Puntenpct.</span><b data-draw="kpi" data-source="ploegstats" data-field="punten_pct" data-where="ploeg=G1" data-fmt="pct">—</b></div>
+            <div class="kh-stat"><span>Winstpct.</span><b data-draw="kpi" data-source="ploegstats" data-field="winst_pct" data-where="ploeg=G1" data-fmt="pct">—</b></div>
+            <div class="kh-stat"><span>Aanw. match</span><b data-draw="kpi" data-source="ploegstats" data-field="wedstrijd_pct" data-where="ploeg=G1" data-fmt="pct">—</b></div>
+            <div class="kh-stat"><span>Aanw. training</span><b data-draw="kpi" data-source="ploegstats" data-field="training_pct" data-where="ploeg=G1" data-fmt="pct">—</b></div>
+          </div>
+        </div>
+      </article>
+      <article class="kh-team g2" id="team-g2">
+        <div class="kh-team-head"><span class="kh-team-name">G2</span><span class="kh-team-pts"><b data-draw="kpi" data-source="ploegstats" data-field="punten" data-where="ploeg=G2" data-fmt="int">—</b>punten</span></div>
+        <div class="kh-team-body">
+          <div class="kh-wgv">
+            <div><b data-draw="kpi" data-source="ploegstats" data-field="winst" data-where="ploeg=G2" data-fmt="int">—</b><span>Winst</span></div>
+            <div><b data-draw="kpi" data-source="ploegstats" data-field="gelijk" data-where="ploeg=G2" data-fmt="int">—</b><span>Gelijk</span></div>
+            <div><b data-draw="kpi" data-source="ploegstats" data-field="verlies" data-where="ploeg=G2" data-fmt="int">—</b><span>Verlies</span></div>
+          </div>
+          <div class="kh-form" data-draw="vorm" data-ploeg="G2" data-source="uitslagen" aria-label="Vorm G2"></div>
+          <div class="kh-next" data-draw="volgende" data-ploeg="G2" data-source="programma"></div>
+          <div class="kh-stats">
+            <div class="kh-stat"><span>Doelsaldo</span><b data-draw="kpi" data-source="ploegstats" data-field="saldo" data-where="ploeg=G2" data-fmt="signed">—</b></div>
+            <div class="kh-stat"><span>Goals</span><b data-draw="kpi" data-source="ploegstats" data-field="score" data-where="ploeg=G2" data-fmt="text">—</b></div>
+            <div class="kh-stat"><span>Gem. voor</span><b data-draw="kpi" data-source="ploegstats" data-field="gem_voor" data-where="ploeg=G2" data-fmt="dec1">—</b></div>
+            <div class="kh-stat"><span>Gem. tegen</span><b data-draw="kpi" data-source="ploegstats" data-field="gem_tegen" data-where="ploeg=G2" data-fmt="dec1">—</b></div>
+            <div class="kh-stat"><span>Puntenpct.</span><b data-draw="kpi" data-source="ploegstats" data-field="punten_pct" data-where="ploeg=G2" data-fmt="pct">—</b></div>
+            <div class="kh-stat"><span>Winstpct.</span><b data-draw="kpi" data-source="ploegstats" data-field="winst_pct" data-where="ploeg=G2" data-fmt="pct">—</b></div>
+            <div class="kh-stat"><span>Aanw. match</span><b data-draw="kpi" data-source="ploegstats" data-field="wedstrijd_pct" data-where="ploeg=G2" data-fmt="pct">—</b></div>
+            <div class="kh-stat"><span>Aanw. training</span><b data-draw="kpi" data-source="ploegstats" data-field="training_pct" data-where="ploeg=G2" data-fmt="pct">—</b></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="klassement">
+    <h2 class="kh-h2">Klassement</h2>
+    <div class="kh-card kh-tablewrap">
+      <table class="kh-table kh-stand" id="klassement-tabel" data-source="klassement" data-row-key="ploeg">
+        <thead><tr><th class="n" data-field="rang">#</th><th data-field="ploeg">Ploeg</th><th class="n" data-field="gespeeld">Gesp.</th><th class="n" data-field="punten">Punten</th><th class="n" data-field="saldo">Saldo</th></tr></thead>
+        <tbody data-draw="klassement"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="verloop">
+    <h2 class="kh-h2">Puntenverloop</h2>
+    <p class="kh-sub">Cumulatieve punten per speeldag (3 winst · 1 gelijk · 0 verlies)</p>
+    <div class="kh-card">
+      <div class="kh-legend"><span><i class="kh-sw1"></i>G1</span><span><i class="kh-sw2"></i>G2</span></div>
+      <div class="kh-chart" id="puntenchart" data-draw="punten" data-source="uitslagen"></div>
+    </div>
+  </section>
+
+  <section id="uitslagen-sectie">
+    <h2 class="kh-h2">Uitslagen</h2>
+    <div class="kh-card kh-tablewrap">
+      <table class="kh-table" id="uitslagen-tabel" data-source="uitslagen" data-row-key="id">
+        <thead><tr><th data-field="datum">Datum</th><th data-field="ploeg">Ploeg</th><th data-field="tegenstander">Tegenstander</th><th data-field="locatie">Locatie</th><th class="n" data-field="score">Score</th><th data-field="resultaat">Resultaat</th><th data-field="motm">MOTM</th></tr></thead>
+        <tbody data-draw="uitslagen"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="programma-sectie">
+    <h2 class="kh-h2">Programma</h2>
+    <p class="kh-sub">Komende wedstrijden. Gespeelde wedstrijden verdwijnen hier vanzelf na hun datum.</p>
+    <div class="kh-toolbar" role="group" aria-label="Ploeg programma">
+      <button type="button" class="kh-pill" data-progfilter="" aria-pressed="true">Alle</button>
+      <button type="button" class="kh-pill" data-progfilter="G1" aria-pressed="false">G1</button>
+      <button type="button" class="kh-pill" data-progfilter="G2" aria-pressed="false">G2</button>
+    </div>
+    <div class="kh-card kh-tablewrap">
+      <table class="kh-table" id="programma-tabel" data-source="programma" data-row-key="id">
+        <thead><tr><th data-field="datum">Datum</th><th data-field="uur">Uur</th><th data-field="ploeg">Ploeg</th><th data-field="thuis">Thuis</th><th data-field="uit">Uit</th><th data-field="plaats">Locatie</th><th data-field="opmerking">Opmerking</th></tr></thead>
+        <tbody data-draw="programma"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="klassementen" class="kh-grid2">
+    <div>
+      <h2 class="kh-h2">Topscorers</h2>
+      <div class="kh-card"><div class="kh-toolbar" role="group" aria-label="Ploeg topscorers">
+        <button type="button" class="kh-pill" data-topfilter="" aria-pressed="true">Alle</button>
+        <button type="button" class="kh-pill" data-topfilter="G1" aria-pressed="false">G1</button>
+        <button type="button" class="kh-pill" data-topfilter="G2" aria-pressed="false">G2</button>
+      </div><div class="kh-bars" id="topscorers" data-draw="topscorers" data-source="spelerstats" role="img" aria-label="Topscorers op aantal goals"></div></div>
+    </div>
+    <div>
+      <h2 class="kh-h2">Man of the Match</h2>
+      <div class="kh-card"><div class="kh-toolbar" role="group" aria-label="Ploeg MOTM">
+        <button type="button" class="kh-pill" data-motmfilter="" aria-pressed="true">Alle</button>
+        <button type="button" class="kh-pill" data-motmfilter="G1" aria-pressed="false">G1</button>
+        <button type="button" class="kh-pill" data-motmfilter="G2" aria-pressed="false">G2</button>
+      </div><div class="kh-bars" id="motm-klassement" data-draw="motm" data-source="spelerstats" role="img" aria-label="MOTM-klassement op titels"></div>
+      <p class="kh-note">Titels = wedstrijden met de meeste stemmen (gedeelde winnaars krijgen elk een titel). Stemmen per speler staan in de spelerstabel.</p></div>
+    </div>
+  </section>
+
+  <section id="spelers">
+    <h2 class="kh-h2">Spelers</h2>
+    <p class="kh-sub">Klik op een kolomtitel om te sorteren. Percentages t.o.v. de wedstrijden en trainingen van de eigen ploeg.</p>
+    <div class="kh-toolbar" role="group" aria-label="Ploeg">
+      <button type="button" class="kh-pill" data-ploegfilter="" aria-pressed="true">Alle</button>
+      <button type="button" class="kh-pill" data-ploegfilter="G1" aria-pressed="false">G1</button>
+      <button type="button" class="kh-pill" data-ploegfilter="G2" aria-pressed="false">G2</button>
+    </div>
+    <div class="kh-card" id="trainingsaanwezigheid" style="margin-bottom:var(--cds-gap-lg)">
+      <h3 class="kh-h2" style="font-size:var(--cds-font-size-body)">Aanwezig op training</h3>
+      <div class="kh-legend"><span><i class="kh-sw1"></i>G1</span><span><i class="kh-sw2"></i>G2</span></div>
+      <div class="kh-chart" id="trainingsopkomst" data-draw="opkomst" data-source="trainingsdagen" style="min-height:180px"></div>
+      <p class="kh-note" style="margin:var(--cds-gap-sm) 0 var(--cds-gap-md)">Aantal aanwezigen per training. Hieronder per speler: aantal trainingen · % van de trainingen van de eigen ploeg.</p>
+      <div class="kh-bars kh-bars-compact" data-draw="trainingen" data-source="spelerstats" role="img" aria-label="Aantal bijgewoonde trainingen per speler"></div>
+    </div>
+    <div class="kh-card kh-tablewrap">
+      <table class="kh-table" id="spelers-tabel" data-source="spelerstats" data-row-key="speler">
+        <thead><tr>
+          <th class="n" data-field="nr" data-sort="nr" aria-sort="ascending">#</th><th data-field="speler" data-sort="speler">Speler</th><th data-field="ploeg" data-sort="ploeg">Ploeg</th>
+          <th class="n" data-field="goals" data-sort="goals">Goals</th><th class="n" data-field="goals_per_match" data-sort="goals_per_match">G/match</th>
+          <th class="n" data-field="titels" data-sort="titels">MOTM</th>
+          <th class="n" data-field="wedstrijden" data-sort="wedstrijden">Matchen</th><th class="n" data-field="wedstrijd_pct" data-sort="wedstrijd_pct">Match %</th>
+          <th class="n" data-field="trainingen" data-sort="trainingen">Trainingen</th><th class="n" data-field="training_pct" data-sort="training_pct">Training %</th>
+        </tr></thead>
+        <tbody data-draw="spelers"></tbody>
+      </table>
+    </div>
+    <p class="kh-note" id="comeback">GK = keeper · C = kapitein. Gereserveerde comebacknummers: <span data-draw="comeback" data-source="spelers">—</span></p>
+  </section>
+
+  <section id="meterschijf">
+    <h2 class="kh-h2">Meterschijf</h2>
+    <p class="kh-sub">Wie nog een meter bier verschuldigd is. 🍺 = betaald · <span class="kh-bier-grijs">🍺</span> = nog te betalen · P = potje · TL = te laat geregistreerd/afgezegd</p>
+    <div class="kh-grid2" style="margin-bottom:var(--cds-gap-lg)">
+      <div class="kh-card kh-dial-card" id="meterwijzer">
+        <div class="kh-dial" data-draw="wijzer" data-source="metertotaal"></div>
+        <div class="kh-dial-val"><b data-draw="kpi" data-source="metertotaal" data-field="open" data-row="0" data-fmt="int">—</b><span>meters nog te betalen</span></div>
+        <p class="kh-note" style="text-align:center">Al betaald: <b data-draw="kpi" data-source="metertotaal" data-field="betaald" data-row="0" data-fmt="int">—</b> meters</p>
+      </div>
+      <div class="kh-card" id="op-de-schijf">
+        <div class="kh-kpi" style="border:0;padding:0;background:none"><span>Op de schijf</span><b data-draw="kpi" data-source="metertotaal" data-field="spelers" data-row="0" data-fmt="int">—</b><small>spelers met open meters</small></div>
+        <div class="kh-mannekes" data-draw="mannekes" data-source="metertotaal"></div>
+      </div>
+    </div>
+    <div class="kh-card">
+      <div class="kh-meters" data-draw="meters" data-source="meters"></div>
+      <p class="kh-note">Laatste update van de lijst: <span data-draw="meterdatum">—</span></p>
+    </div>
+  </section>
+
+  <section id="bar">
+    <h2 class="kh-h2">Bar</h2>
+    <div class="kh-kpis">
+      <div class="kh-kpi kh-kas" id="kassaldo"><span>Saldo rekening</span><b data-draw="kassaldo" data-source="kas" data-field="saldo">—</b><small>bijgewerkt <span data-draw="kasdatum">—</span></small></div>
+      <div class="kh-kpi"><span>Totaal bar</span><b data-draw="kpi" data-source="barkpi" data-field="kost" data-where="ploeg=Totaal" data-fmt="eur0">—</b><small><b data-draw="kpi" data-source="barkpi" data-field="activiteiten" data-where="ploeg=Totaal" data-fmt="int" style="display:inline;font-size:inherit">—</b> activiteiten met gekende kost</small></div>
+      <div class="kh-kpi"><span>Per activiteit</span><b data-draw="kpi" data-source="barkpi" data-field="per_activiteit" data-where="ploeg=Totaal" data-fmt="eur">—</b></div>
+      <div class="kh-kpi"><span>Teambuilding</span><b data-draw="kpi" data-source="tbkpi" data-field="totaal" data-row="0" data-fmt="eur0">—</b><small><b data-draw="kpi" data-source="tbkpi" data-field="deelnemers" data-row="0" data-fmt="int" style="display:inline;font-size:inherit">—</b> deelnemers · <b data-draw="kpi" data-source="tbkpi" data-field="per_deelnemer" data-row="0" data-fmt="eur" style="display:inline;font-size:inherit">—</b> p.p.</small></div>
+    </div>
+    <div class="kh-grid2">
+      <div class="kh-card">
+        <h3 class="kh-h2" style="font-size:var(--cds-font-size-body)">Baruitgaven per dag</h3>
+        <div class="kh-legend"><span><i class="kh-sw1"></i>G1-aandeel</span><span><i class="kh-sw2"></i>G2-aandeel</span><span><i class="kh-sw0"></i>Bedrag onbekend</span></div>
+        <div class="kh-chart" id="barchart" data-draw="barchart" data-source="barstats"></div>
+        <p class="kh-note">Gezamenlijke facturen worden verdeeld volgens het aantal aanwezigen per ploeg.</p>
+      </div>
+      <div class="kh-card">
+        <h3 class="kh-h2" style="font-size:var(--cds-font-size-body)">Per ploeg</h3>
+        <div class="kh-tablewrap">
+          <table class="kh-table" id="bar-ploeg" data-source="barkpi" data-row-key="ploeg">
+            <thead><tr><th data-field="ploeg">Ploeg</th><th class="n" data-field="kost">Barkost</th><th class="n" data-field="aanwezigheden">Aanw.</th><th class="n" data-field="per_aanwezigheid">Per aanw.</th><th class="n" data-field="per_lid">Per lid</th></tr></thead>
+            <tbody data-draw="barploeg"></tbody>
+          </table>
+        </div>
+        <h3 class="kh-h2" style="font-size:var(--cds-font-size-body);margin-top:var(--cds-gap-lg)">Openstaande gegevens</h3>
+        <ul class="kh-open" data-draw="open" data-source="barstats"></ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  const S = () => dash.params().seizoen || 'Outdoor';
+  window.KH = window.KH || {};
+  const nl = d3.formatLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['€ ', '']});
+  const parse = d3.utcParse('%Y-%m-%d');
+  KH.fmt = {
+    int: (v) => v == null ? '—' : nl.format(',d')(v),
+    pct: (v) => v == null ? '—' : nl.format('.0%')(v),
+    eur: (v) => v == null ? '—' : nl.format('$,.2f')(v),
+    eur0: (v) => v == null ? '—' : nl.format('$,.0f')(v),
+    dec1: (v) => v == null ? '—' : nl.format(',.1f')(v),
+    dec2: (v) => v == null ? '—' : nl.format(',.2f')(v),
+    signed: (v) => v == null ? '—' : (v > 0 ? '+' : '') + nl.format(',d')(v),
+    text: (v) => v == null ? '—' : String(v),
+    dag: (s) => s ? d3.utcFormat('%d/%m/%Y')(parse(s)) : '—',
+    kort: (s) => s ? d3.utcFormat('%d/%m')(parse(s)) : ''
+  };
+  KH.num = (v) => (v === null || v === undefined || v === '') ? null : +v;
+  KH.rank = (rows, key, out) => {
+    const sorted = rows.slice().sort((a, b) => (b[key] ?? -1) - (a[key] ?? -1));
+    sorted.forEach((r, i) => { r[out] = (i > 0 && sorted[i - 1][key] === r[key]) ? sorted[i - 1][out] : i + 1; });
+  };
+})();
+
+dash.calc('uitslagen', {
+  inputs: ['wedstrijden', 'motm'],
+  title: 'Uitslagen en punten',
+  description: 'Gespeelde wedstrijden van het gekozen seizoen met resultaat, punten, cumulatieve punten per ploeg en MOTM-winnaar.',
+  fn: (wedstrijden, motm) => {
+    const seizoen = dash.params().seizoen || 'Outdoor';
+    const rows = wedstrijden.filter((r) => r.seizoen === seizoen)
+      .map((r) => ({...r, voor: +r.voor, tegen: +r.tegen}))
+      .sort((a, b) => d3.ascending(a.datum, b.datum) || d3.ascending(a.ploeg, b.ploeg));
+    const cum = {};
+    return rows.map((r) => {
+      const resultaat = r.voor > r.tegen ? 'Winst' : r.voor === r.tegen ? 'Gelijk' : 'Verlies';
+      const punten = r.voor > r.tegen ? 3 : r.voor === r.tegen ? 1 : 0;
+      cum[r.ploeg] = (cum[r.ploeg] || 0) + punten;
+      const stemmen = motm.filter((m) => m.seizoen === seizoen && m.wedstrijd === r.id);
+      const max = d3.max(stemmen, (m) => +m.stemmen);
+      const winnaars = r.motm_status === 'Gestemd' && max > 0 ? stemmen.filter((m) => +m.stemmen === max).map((m) => m.speler).join(' & ') : 'Geen stemming';
+      return {id: r.id, datum: r.datum, ploeg: r.ploeg, tegenstander: r.tegenstander, locatie: r.locatie,
+        voor: r.voor, tegen: r.tegen, score: `${r.voor}–${r.tegen}`, resultaat, punten, cum_punten: cum[r.ploeg], motm: winnaars};
+    });
+  }
+});
+
+dash.calc('ploegstats', {
+  inputs: ['wedstrijden', 'aanwezigheid'],
+  title: 'Ploegstatistieken',
+  description: 'Winst/gelijk/verlies, punten, doelsaldo en aanwezigheid per ploeg en samen, voor het gekozen seizoen.',
+  fn: (wedstrijden, aanwezigheid) => {
+    const seizoen = dash.params().seizoen || 'Outdoor';
+    const W = wedstrijden.filter((r) => r.seizoen === seizoen);
+    const A = aanwezigheid.filter((r) => r.seizoen === seizoen);
+    const rij = (ploeg, Wp, Ap) => {
+      const gespeeld = Wp.length;
+      const winst = Wp.filter((r) => +r.voor > +r.tegen).length;
+      const gelijk = Wp.filter((r) => +r.voor === +r.tegen).length;
+      const verlies = gespeeld - winst - gelijk;
+      const punten = 3 * winst + gelijk;
+      const voor = d3.sum(Wp, (r) => +r.voor), tegen = d3.sum(Wp, (r) => +r.tegen);
+      const ids = new Set(Wp.map((r) => r.id));
+      const m = Ap.filter((r) => r.type === 'Match' && ids.has(r.activiteit));
+      const t = Ap.filter((r) => r.type === 'Training');
+      const aanw = (rows) => rows.length ? d3.sum(rows, (r) => +r.aanwezig) / rows.length : null;
+      return {ploeg, gespeeld, winst, gelijk, verlies, punten,
+        punten_pct: gespeeld ? punten / (3 * gespeeld) : null, winst_pct: gespeeld ? winst / gespeeld : null,
+        voor, tegen, saldo: voor - tegen, score: `${voor}–${tegen}`,
+        gem_voor: gespeeld ? voor / gespeeld : null, gem_tegen: gespeeld ? tegen / gespeeld : null,
+        trainingen: new Set(t.map((r) => r.activiteit)).size,
+        wedstrijd_pct: aanw(m), training_pct: aanw(t), algemeen_pct: aanw(m.concat(t))};
+    };
+    return ['G1', 'G2'].map((p) => rij(p, W.filter((r) => r.ploeg === p), A.filter((r) => r.ploeg === p)))
+      .concat([rij('Totaal', W, A)]);
+  }
+});
+
+dash.calc('spelerstats', {
+  inputs: ['spelers', 'wedstrijden', 'goals', 'motm', 'aanwezigheid', 'bar'],
+  title: 'Spelersstatistieken',
+  description: 'Per speler: goals, MOTM-stemmen en -titels, aanwezigheid en toegerekende barkost voor het gekozen seizoen.',
+  fn: (spelers, wedstrijden, goals, motm, aanwezigheid, bar) => {
+    const seizoen = dash.params().seizoen || 'Outdoor';
+    const W = wedstrijden.filter((r) => r.seizoen === seizoen);
+    const ids = new Set(W.map((r) => r.id));
+    const gestemd = new Set(W.filter((r) => r.motm_status === 'Gestemd').map((r) => r.id));
+    const G = goals.filter((r) => r.seizoen === seizoen);
+    const M = motm.filter((r) => r.seizoen === seizoen);
+    const Aall = aanwezigheid.filter((r) => r.seizoen === seizoen);
+    const A = Aall.filter((r) => +r.aanwezig === 1);
+    const aanwPerFactuur = d3.rollup(A.filter((r) => r.bar_id), (v) => v.length, (r) => r.bar_id);
+    const perPersoon = new Map();
+    bar.filter((r) => r.seizoen === seizoen && r.bedrag !== null && r.bedrag !== '' && aanwPerFactuur.get(r.bar_id))
+      .forEach((r) => perPersoon.set(r.bar_id, +r.bedrag / aanwPerFactuur.get(r.bar_id)));
+    const titels = new Map();
+    d3.group(M.filter((r) => gestemd.has(r.wedstrijd)), (r) => r.wedstrijd).forEach((rows) => {
+      const max = d3.max(rows, (r) => +r.stemmen);
+      if (max > 0) rows.filter((r) => +r.stemmen === max).forEach((r) => titels.set(r.speler, (titels.get(r.speler) || 0) + 1));
+    });
+    const ploegGoals = d3.rollup(G, (v) => d3.sum(v, (r) => +r.goals), (r) => r.ploeg);
+    const nMatch = d3.rollup(W, (v) => v.length, (r) => r.ploeg);
+    const nTrain = d3.rollup(Aall.filter((r) => r.type === 'Training'), (v) => new Set(v.map((r) => r.activiteit)).size, (r) => r.ploeg);
+    const rows = spelers.filter((p) => p.status !== 'comeback').map((p) => {
+      const mijn = A.filter((r) => r.speler === p.speler);
+      const matches = mijn.filter((r) => r.type === 'Match' && ids.has(r.activiteit));
+      const trainingen = mijn.filter((r) => r.type === 'Training').length;
+      const goalsN = d3.sum(G.filter((r) => r.speler === p.speler), (r) => +r.goals);
+      const stemmen = d3.sum(M.filter((r) => r.speler === p.speler), (r) => +r.stemmen);
+      const metStemming = matches.filter((r) => gestemd.has(r.activiteit)).length;
+      const bars = mijn.filter((r) => perPersoon.has(r.bar_id));
+      const barkost = d3.sum(bars, (r) => perPersoon.get(r.bar_id));
+      const pg = ploegGoals.get(p.ploeg) || 0;
+      return {speler: p.speler, nr: +p.nr, ploeg: p.ploeg, rol: p.rol || '', bijnaam: p.bijnaam || '', goals: goalsN,
+        goals_per_match: matches.length ? goalsN / matches.length : null,
+        aandeel_goals: pg ? goalsN / pg : null,
+        stemmen, titels: titels.get(p.speler) || 0,
+        stemmen_per_match: metStemming ? stemmen / metStemming : null,
+        wedstrijden: matches.length, wedstrijd_pct: nMatch.get(p.ploeg) ? matches.length / nMatch.get(p.ploeg) : null,
+        trainingen, training_pct: nTrain.get(p.ploeg) ? trainingen / nTrain.get(p.ploeg) : null,
+        bar_activiteiten: bars.length, barkost: bars.length ? Math.round(barkost * 100) / 100 : 0,
+        bar_gem: bars.length ? barkost / bars.length : null,
+        teambuilding: mijn.filter((r) => r.type === 'Teambuilding').length};
+    });
+    KH.rank(rows, 'goals', 'goal_rang');
+    KH.rank(rows, 'titels', 'motm_rang');
+    KH.rank(rows, 'barkost', 'bar_rang');
+    return rows;
+  }
+});
+
+dash.calc('barstats', {
+  inputs: ['bar', 'aanwezigheid'],
+  title: 'Baruitgaven per activiteit',
+  description: 'Elke barfactuur van het gekozen seizoen, verdeeld over G1 en G2 volgens het aantal aanwezigen.',
+  fn: (bar, aanwezigheid) => {
+    const seizoen = dash.params().seizoen || 'Outdoor';
+    const A = aanwezigheid.filter((r) => r.seizoen === seizoen && +r.aanwezig === 1 && r.bar_id);
+    return bar.filter((r) => r.seizoen === seizoen).sort((a, b) => d3.ascending(a.datum, b.datum)).map((r) => {
+      const aanw = A.filter((x) => x.bar_id === r.bar_id);
+      const g1 = aanw.filter((x) => x.ploeg === 'G1').length, g2 = aanw.filter((x) => x.ploeg === 'G2').length;
+      const bedrag = r.bedrag === null || r.bedrag === '' ? null : +r.bedrag;
+      const pp = bedrag != null && aanw.length ? bedrag / aanw.length : null;
+      return {bar_id: r.bar_id, datum: r.datum, soort: r.soort, ploeg: r.ploeg, bedrag, aanwezig: aanw.length,
+        aanwezig_g1: g1, aanwezig_g2: g2, per_persoon: pp,
+        kost_g1: pp == null ? null : pp * g1, kost_g2: pp == null ? null : pp * g2};
+    });
+  }
+});
+
+dash.calc('barkpi', {
+  inputs: ['barstats', 'spelers'],
+  title: 'Bargemiddelden',
+  description: 'Totale baruitgaven en gemiddelden per activiteit, per aanwezigheid en per lid, per ploeg en samen. Alleen gekende bedragen.',
+  fn: (barstats, spelers) => {
+    const bekend = barstats.filter((r) => r.bedrag != null);
+    const rij = (ploeg, kost, aanw, act, leden) => ({ploeg, kost, aanwezigheden: aanw, activiteiten: act,
+      per_activiteit: act ? kost / act : null, per_aanwezigheid: aanw ? kost / aanw : null, leden, per_lid: leden ? kost / leden : null});
+    const g = (p) => rij(p, d3.sum(bekend, (r) => r['kost_' + p.toLowerCase()]), d3.sum(bekend, (r) => r['aanwezig_' + p.toLowerCase()]),
+      bekend.filter((r) => r['aanwezig_' + p.toLowerCase()] > 0).length, spelers.filter((s) => s.ploeg === p).length);
+    return [g('G1'), g('G2'), rij('Totaal', d3.sum(bekend, (r) => r.bedrag), d3.sum(bekend, (r) => r.aanwezig), bekend.length, spelers.filter((s) => s.status !== 'comeback').length)];
+  }
+});
+
+dash.calc('metertotaal', {
+  inputs: ['meters'],
+  title: 'Meterschijf totalen',
+  description: 'Som van openstaande en betaalde meters, en hoeveel spelers nog minstens \u00e9\u00e9n meter open hebben.',
+  fn: (meters) => [{
+    open: d3.sum(meters, (r) => +r.open || 0),
+    betaald: d3.sum(meters, (r) => +r.betaald || 0),
+    tegoed: d3.sum(meters, (r) => +r.tegoed || 0),
+    spelers: meters.filter((r) => (+r.open || 0) > 0).length
+  }]
+});
+
+dash.calc('trainingsdagen', {
+  inputs: ['aanwezigheid'],
+  title: 'Aanwezigen per training',
+  description: 'Per training van het gekozen seizoen: aantal aanwezige spelers van G1 en G2 en het totaal.',
+  fn: (aanwezigheid) => {
+    const seizoen = dash.params().seizoen || 'Outdoor';
+    const t = aanwezigheid.filter((r) => r.seizoen === seizoen && r.type === 'Training');
+    return Array.from(d3.group(t, (r) => r.datum), ([datum, rows]) => {
+      const g1 = rows.filter((r) => r.ploeg === 'G1' && +r.aanwezig === 1).length;
+      const g2 = rows.filter((r) => r.ploeg === 'G2' && +r.aanwezig === 1).length;
+      return {datum, g1, g2, totaal: g1 + g2};
+    }).sort((a, b) => d3.ascending(a.datum, b.datum));
+  }
+});
+
+dash.calc('tbkpi', {
+  inputs: ['teambuilding', 'aanwezigheid', 'barstats', 'spelers'],
+  title: 'Teambuilding',
+  description: 'Kosten en deelnemers van de teambuilding, en bar plus teambuilding per lid.',
+  fn: (teambuilding, aanwezigheid, barstats, spelers) => {
+    const seizoen = dash.params().seizoen || 'Outdoor';
+    const tb = teambuilding.filter((r) => r.seizoen === seizoen);
+    const dranken = d3.sum(tb, (r) => +r.dranken), eten = d3.sum(tb, (r) => +r.eten), totaal = dranken + eten;
+    const selectie = new Set(spelers.filter((s) => s.status !== 'comeback').map((s) => s.speler));
+    const aanwezig = aanwezigheid.filter((r) => r.seizoen === seizoen && r.type === 'Teambuilding' && +r.aanwezig === 1);
+    const deelnemers = aanwezig.length;
+    const uitSelectie = aanwezig.filter((r) => selectie.has(r.speler)).length;
+    const leden = selectie.size;
+    const barTotaal = d3.sum(barstats.filter((r) => r.bedrag != null), (r) => r.bedrag);
+    return [{dranken, eten, totaal, deelnemers, deelnemers_selectie: uitSelectie, extra_deelnemers: deelnemers - uitSelectie, leden,
+      deelname_pct: leden ? uitSelectie / leden : null,
+      per_deelnemer: deelnemers ? totaal / deelnemers : null,
+      alles_totaal: barTotaal + totaal, alles_per_lid: leden ? (barTotaal + totaal) / leden : null}];
+  }
+});
+</script>
+
+<script>
+(function(){
+  const F = KH.fmt;
+  const state = {ploeg: '', sort: 'nr', dir: 1, top: '', motm: '', prog: ''};
+
+  // Season and filter controls
+  document.querySelectorAll('[data-seizoen]').forEach((b) => b.addEventListener('click', () => dash.setParams({seizoen: b.dataset.seizoen})));
+  document.querySelectorAll('[data-ploegfilter]').forEach((b) => b.addEventListener('click', () => {
+    state.ploeg = b.dataset.ploegfilter;
+    document.querySelectorAll('[data-ploegfilter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    dash.draw('spelers');
+    dash.draw('trainingen');
+  }));
+  document.querySelectorAll('#spelers-tabel th[data-sort]').forEach((th) => th.addEventListener('click', () => {
+    const k = th.dataset.sort;
+    if (state.sort === k) state.dir = -state.dir; else { state.sort = k; state.dir = (k === 'speler' || k === 'ploeg' || k === 'nr') ? 1 : -1; }
+    document.querySelectorAll('#spelers-tabel th[data-sort]').forEach((x) => {
+      if (x === th) x.setAttribute('aria-sort', state.dir > 0 ? 'ascending' : 'descending'); else x.removeAttribute('aria-sort');
+    });
+    dash.draw('spelers');
+  }));
+
+  dash.onData(() => {
+    const s = dash.params().seizoen || 'Outdoor';
+    document.querySelectorAll('[data-seizoen]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.seizoen === s)));
+    const u = dash.data('uitslagen');
+    document.querySelectorAll('#indoor-leeg').forEach((p) => { p.hidden = !(u.status === 'ok' && u.data.length === 0); });
+  });
+
+  const rowOf = (el, d) => {
+    if (el.dataset.row != null) return d[+el.dataset.row];
+    const [k, v] = (el.dataset.where || '').split('=');
+    return d.find((r) => String(r[k]) === decodeURIComponent(v || ''));
+  };
+  const ok = (id) => { const r = dash.data(id); return r.status === 'ok' && Array.isArray(r.data) ? r.data : null; };
+  const failMsg = (el, id, tag) => {
+    const r = dash.data(id);
+    const t = document.createElement(tag || 'p'); t.className = 'kh-note';
+    t.textContent = r.status === 'error' ? 'Kon de gegevens niet laden.' : r.status === 'loading' ? 'Laden…' : 'Nog geen gegevens voor dit seizoen.';
+    return t;
+  };
+
+  dash.draw('kpi', (el) => {
+    const d = ok(el.dataset.source);
+    const row = d && rowOf(el, d);
+    el.textContent = row ? (F[el.dataset.fmt] || F.text)(row[el.dataset.field]) : '—';
+  });
+
+  dash.draw('topnaam', (el) => {
+    const d = ok('spelerstats');
+    const top = d && d.slice().sort((a, b) => b.goals - a.goals)[0];
+    el.textContent = top && top.goals > 0 ? `${top.speler} (${top.ploeg})` : '—';
+  });
+  dash.draw('topgoals', (el) => {
+    const d = ok('spelerstats');
+    const top = d && d.slice().sort((a, b) => b.goals - a.goals)[0];
+    if (top && top.goals > 0) { el.dataset.where = 'speler=' + encodeURIComponent(top.speler); el.textContent = F.int(top.goals); }
+    else el.textContent = '—';
+  });
+
+  dash.draw('vorm', (el) => {
+    const d = ok('uitslagen');
+    el.replaceChildren();
+    if (!d) return;
+    d.filter((r) => r.ploeg === el.dataset.ploeg).forEach((r) => {
+      const c = document.createElement('span');
+      const k = r.resultaat[0] === 'W' ? 'W' : r.resultaat[0] === 'G' ? 'G' : 'V';
+      c.className = 'kh-chip ' + k; c.textContent = k;
+      c.setAttribute('aria-label', `${F.kort(r.datum)} ${r.tegenstander} ${r.score}`);
+      el.appendChild(c);
+    });
+  });
+
+  dash.draw('punten', (el) => {
+    const d = ok('uitslagen');
+    el.replaceChildren();
+    if (!d || !d.length) { el.appendChild(failMsg(el, 'uitslagen')); return; }
+    const W = el.clientWidth || 600, H = 260, m = {t: 16, r: 34, b: 28, l: 30};
+    const parse = d3.utcParse('%Y-%m-%d');
+    const pts = d.map((r) => ({...r, x: parse(r.datum)}));
+    const x = d3.scaleUtc().domain(d3.extent(pts, (p) => p.x)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(pts, (p) => p.cum_punten) || 3]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Cumulatieve punten van G1 en G2 over het seizoen');
+    svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).join('line')
+      .attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickFormat(d3.utcFormat('%d/%m')).tickSizeOuter(0));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(0)).call((g) => g.select('.domain').remove());
+    const kleur = {G1: 'var(--kh-g1)', G2: 'var(--kh-g2)'};
+    const tip = d3.select(el).append('div').attr('class', 'kh-tip').style('display', 'none');
+    ['G1', 'G2'].forEach((p) => {
+      const ser = [{x: x.domain()[0], cum_punten: 0, start: true}].concat(pts.filter((r) => r.ploeg === p));
+      svg.append('path').datum(ser).attr('fill', 'none').style('stroke', kleur[p]).attr('stroke-width', 3)
+        .attr('d', d3.line().x((r) => x(r.x)).y((r) => y(r.cum_punten)));
+      svg.append('g').selectAll('circle').data(ser.filter((r) => !r.start)).join('circle')
+        .attr('cx', (r) => x(r.x)).attr('cy', (r) => y(r.cum_punten)).attr('r', 5).style('fill', kleur[p])
+        .style('stroke', 'var(--color-panel)').attr('stroke-width', 2).style('cursor', 'pointer')
+        .on('pointerenter', (ev, r) => {
+          tip.style('display', null).selectAll('*').remove();
+          tip.append('div').append('b').text(`${r.ploeg} – ${r.tegenstander}`);
+          tip.append('div').text(`${F.dag(r.datum)} · ${r.locatie} · ${r.score} (${r.resultaat})`);
+          tip.append('small').text(`${r.cum_punten} punten na deze wedstrijd`);
+          const tw = tip.node().offsetWidth;
+          tip.style('left', Math.max(0, Math.min(W - tw, x(r.x) - tw / 2)) + 'px').style('top', (y(r.cum_punten) - 70) + 'px');
+        })
+        .on('pointerleave', () => tip.style('display', 'none'));
+      const last = ser[ser.length - 1];
+      if (!last.start) svg.append('text').attr('x', x(last.x) + 8).attr('y', y(last.cum_punten) + 4)
+        .style('fill', kleur[p]).style('font-weight', 800).style('font-size', '13px').text(last.cum_punten);
+    });
+  });
+
+  dash.draw('uitslagen', (tb) => {
+    const d = ok('uitslagen');
+    tb.replaceChildren();
+    if (!d || !d.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.appendChild(failMsg(tb, 'uitslagen', 'span')); return; }
+    d.slice().reverse().forEach((r) => {
+      const tr = tb.insertRow();
+      const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      c(F.dag(r.datum)); const pl = c(''); const tg = document.createElement('span'); tg.className = 'kh-tag ' + r.ploeg; tg.style.marginLeft = 0; tg.textContent = r.ploeg; pl.appendChild(tg);
+      c(r.tegenstander); c(r.locatie); c(r.score, 'n');
+      const rs = c(''); const b = document.createElement('span'); b.className = 'kh-res ' + r.resultaat; b.textContent = r.resultaat; rs.appendChild(b);
+      c(r.motm);
+    });
+  });
+
+  const barList = (el, key, rang, label, ploeg) => {
+    const d = ok('spelerstats');
+    el.replaceChildren();
+    const rows = d ? d.filter((r) => r[key] > 0 && (!ploeg || r.ploeg === ploeg)).sort((a, b) => b[key] - a[key] || b.stemmen - a.stemmen).slice(0, 10) : [];
+    if (!rows.length) { el.appendChild(failMsg(el, 'spelerstats')); return; }
+    const max = rows[0][key];
+    rows.forEach((r, i) => {
+      const row = document.createElement('div'); row.className = 'kh-barrow';
+      const plaats = ploeg ? (rows.findIndex((x) => x[key] === r[key]) + 1) : r[rang];
+      const rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = plaats;
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.speler;
+      const tg = document.createElement('span'); tg.className = 'kh-tag ' + r.ploeg; tg.textContent = r.ploeg; nm.appendChild(tg);
+      const tr = document.createElement('span'); tr.className = 'kh-track';
+      const f = document.createElement('span'); f.className = 'kh-fill ' + r.ploeg; f.style.width = `calc(${(r[key] / max) * 100}% - 30px)`;
+      const v = document.createElement('b'); v.textContent = label(r);
+      v.dataset.source = 'spelerstats'; v.dataset.field = key; v.dataset.where = 'speler=' + encodeURIComponent(r.speler);
+      tr.append(f, v); row.append(rk, nm, tr); el.appendChild(row);
+    });
+  };
+  dash.draw('topscorers', (el) => barList(el, 'goals', 'goal_rang', (r) => String(r.goals), state.top));
+  document.querySelectorAll('[data-topfilter]').forEach((b) => b.addEventListener('click', () => {
+    state.top = b.dataset.topfilter;
+    document.querySelectorAll('[data-topfilter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    dash.draw('topscorers');
+  }));
+  dash.draw('motm', (el) => barList(el, 'titels', 'motm_rang', (r) => String(r.titels), state.motm));
+  document.querySelectorAll('[data-motmfilter]').forEach((b) => b.addEventListener('click', () => {
+    state.motm = b.dataset.motmfilter;
+    document.querySelectorAll('[data-motmfilter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    dash.draw('motm');
+  }));
+
+  const pctCell = (td, v) => {
+    td.textContent = F.pct(v);
+    const mini = document.createElement('span'); mini.className = 'kh-mini'; mini.setAttribute('aria-hidden', 'true');
+    const i = document.createElement('i'); i.style.width = ((v || 0) * 100) + '%'; mini.appendChild(i); td.appendChild(mini);
+  };
+
+  dash.draw('spelers', (tb) => {
+    const d = ok('spelerstats');
+    tb.replaceChildren();
+    if (!d) { const td = tb.insertRow().insertCell(); td.colSpan = 10; td.appendChild(failMsg(tb, 'spelerstats', 'span')); return; }
+    const k = state.sort, dir = state.dir;
+    const rows = d.filter((r) => !state.ploeg || r.ploeg === state.ploeg).sort((a, b) => {
+      const va = a[k], vb = b[k];
+      if (typeof va === 'string') return dir * va.localeCompare(vb, 'nl');
+      return dir * ((va ?? -1) - (vb ?? -1)) || b.goals - a.goals || a.speler.localeCompare(b.speler, 'nl');
+    });
+    rows.forEach((r) => {
+      const tr = tb.insertRow();
+      const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      c(String(r.nr), 'n');
+      const nmCell = c(r.speler);
+      if (r.rol) { const rb = document.createElement('span'); rb.className = 'kh-rol'; rb.textContent = r.rol; rb.title = r.rol === 'GK' ? 'Keeper' : 'Kapitein'; nmCell.appendChild(rb); }
+      if (r.bijnaam) { const nk = document.createElement('div'); nk.className = 'kh-nick'; nk.textContent = r.bijnaam; nmCell.appendChild(nk); }
+      tr.dataset.key = encodeURIComponent(r.speler);
+      const pl = c(''); const tg = document.createElement('span'); tg.className = 'kh-tag ' + r.ploeg; tg.style.marginLeft = 0; tg.textContent = r.ploeg; pl.appendChild(tg);
+      c(String(r.goals), 'n'); c(F.dec2(r.goals_per_match), 'n');
+      c(String(r.titels), 'n');
+      c(String(r.wedstrijden), 'n'); pctCell(c('', 'n'), r.wedstrijd_pct);
+      c(String(r.trainingen), 'n'); pctCell(c('', 'n'), r.training_pct);
+    });
+  });
+
+  const vandaag = () => new Date().toLocaleDateString('sv-SE');
+  const dagNaam = (s) => ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'][d3.utcParse('%Y-%m-%d')(s).getUTCDay()];
+  const komend = (ploeg) => {
+    const d = ok('programma');
+    if (!d) return null;
+    const s = dash.params().seizoen || 'Outdoor';
+    return d.filter((r) => r.seizoen === s && r.datum >= vandaag() && (!ploeg || r.ploeg.split('+').includes(ploeg)))
+      .sort((a, b) => d3.ascending(a.datum + a.uur, b.datum + b.uur));
+  };
+
+  document.querySelectorAll('[data-progfilter]').forEach((b) => b.addEventListener('click', () => {
+    state.prog = b.dataset.progfilter;
+    document.querySelectorAll('[data-progfilter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    dash.draw('programma');
+  }));
+
+  dash.draw('programma', (tb) => {
+    const rows = komend(state.prog || '');
+    tb.replaceChildren();
+    if (!rows || !rows.length) {
+      const td = tb.insertRow().insertCell(); td.colSpan = 7;
+      if (!rows) td.appendChild(failMsg(tb, 'programma', 'span'));
+      else td.textContent = 'Geen komende wedstrijden.';
+      return;
+    }
+    rows.forEach((r) => {
+      const tr = tb.insertRow();
+      const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      c(`${dagNaam(r.datum)} ${F.dag(r.datum)}`); c(r.uur);
+      const pl = c('');
+      r.ploeg.split('+').forEach((p) => { const tg = document.createElement('span'); tg.className = 'kh-tag ' + p; tg.style.marginLeft = '2px'; tg.textContent = p; pl.appendChild(tg); });
+      const th = c(r.thuis); if (/^Brugge/.test(r.thuis)) th.style.fontWeight = 700;
+      const ui = c(r.uit); if (/^Brugge/.test(r.uit)) ui.style.fontWeight = 700;
+      const lo = c(r.plaats + ' '); const ha = document.createElement('span'); ha.className = 'kh-ha'; ha.textContent = r.locatie; lo.appendChild(ha);
+      c(r.opmerking || '');
+    });
+  });
+
+  dash.draw('volgende', (el) => {
+    const rows = komend(el.dataset.ploeg);
+    el.replaceChildren();
+    const lbl = document.createElement('span'); lbl.className = 'lbl'; lbl.textContent = 'Volgende'; el.appendChild(lbl);
+    const t = document.createElement('span');
+    if (!rows) { t.textContent = '—'; el.appendChild(t); return; }
+    if (!rows.length) { t.textContent = 'Geen komende wedstrijden'; el.appendChild(t); return; }
+    const r = rows[0];
+    const eigen = 'Brugge ' + el.dataset.ploeg;
+    const tegen = r.thuis === eigen ? r.uit : r.thuis;
+    t.textContent = `${dagNaam(r.datum)} ${F.kort(r.datum)} · ${r.uur} · `;
+    const b = document.createElement('b'); b.textContent = tegen; t.appendChild(b);
+    const ha = document.createElement('span'); ha.className = 'kh-ha'; ha.style.marginLeft = '6px'; ha.textContent = r.locatie; t.appendChild(ha);
+    const dagen = Math.round((Date.parse(r.datum) - Date.parse(vandaag())) / 864e5);
+    const w = document.createElement('span'); w.className = 'wanneer'; w.textContent = dagen === 0 ? 'vandaag' : `over ${dagen} dagen`;
+    el.append(t, w);
+  });
+
+  const laatsteKas = () => {
+    const d = ok('kas');
+    return d && d.length ? d.slice().sort((a, b) => d3.descending(a.datum, b.datum))[0] : null;
+  };
+  dash.draw('kassaldo', (el) => {
+    const r = laatsteKas();
+    if (!r) { el.textContent = '—'; return; }
+    el.dataset.where = 'datum=' + encodeURIComponent(r.datum);
+    el.textContent = F.eur(+r.saldo);
+  });
+  dash.draw('kasdatum', (el) => {
+    const r = laatsteKas();
+    el.textContent = r ? F.dag(r.datum) : '—';
+  });
+
+  const REDEN = {P: 'Potje', TL: 'Te laat'};
+  dash.draw('meters', (el) => {
+    const d = ok('meters');
+    el.replaceChildren();
+    if (!d || !d.length) { el.appendChild(failMsg(el, 'meters')); return; }
+    const rows = d.slice().sort((a, b) => (+b.open || 0) - (+a.open || 0) || (+b.betaald || 0) - (+a.betaald || 0) || a.bijnaam.localeCompare(b.bijnaam, 'nl'));
+    rows.forEach((r) => {
+      const open = +r.open || 0, betaald = +r.betaald || 0, tegoed = +r.tegoed || 0;
+      const kaart = document.createElement('div'); kaart.className = 'kh-meter' + (open === 0 ? ' vrij' : '');
+      const top = document.createElement('div'); top.className = 'kh-meter-top';
+      const nm = document.createElement('div');
+      const n1 = document.createElement('div'); n1.className = 'kh-meter-naam'; n1.textContent = r.speler || r.bijnaam;
+      nm.appendChild(n1);
+      const tel = document.createElement('div'); tel.className = 'kh-meter-tel';
+      const w = 'bijnaam=' + encodeURIComponent(r.bijnaam);
+      if (tegoed > 0) {
+        tel.append('tegoed ');
+        const b = document.createElement('b'); b.dataset.source = 'meters'; b.dataset.field = 'tegoed'; b.dataset.where = w; b.textContent = String(tegoed); tel.appendChild(b);
+      } else {
+        const b = document.createElement('b'); b.dataset.source = 'meters'; b.dataset.field = 'open'; b.dataset.where = w; b.textContent = String(open); tel.appendChild(b);
+        tel.append(' open');
+      }
+      top.append(nm, tel);
+      const ico = document.createElement('div'); ico.className = 'kh-meter-ico';
+      ico.setAttribute('aria-label', `${betaald} betaald, ${open} open`);
+      for (let i = 0; i < betaald; i++) { const s = document.createElement('span'); s.className = 'bier'; s.textContent = '🍺'; ico.appendChild(s); }
+      for (let i = 0; i < open; i++) { const s = document.createElement('span'); s.className = 'bier leeg'; s.textContent = '🍺'; ico.appendChild(s); }
+      const chips = document.createElement('div'); chips.className = 'kh-chips';
+      (r.redenen || '').split(';').filter(Boolean).forEach((k) => { const c = document.createElement('span'); c.className = 'kh-chip2'; c.textContent = k; c.title = REDEN[k] || k; chips.appendChild(c); });
+      if (r.opmerking) { const c = document.createElement('span'); c.className = 'kh-chip2'; c.textContent = r.opmerking; chips.appendChild(c); }
+      kaart.append(top, ico, chips);
+      el.appendChild(kaart);
+    });
+  });
+  dash.draw('wijzer', (el) => {
+    const d = ok('metertotaal');
+    el.replaceChildren();
+    if (!d || !d.length) { el.appendChild(failMsg(el, 'metertotaal')); return; }
+    const v = d[0].open;
+    const max = Math.max(20, Math.ceil(v / 5) * 5);
+    const W = 400, H = 230, cx = W / 2, cy = 205, R = 175;
+    const ang = d3.scaleLinear().domain([0, max]).range([-Math.PI / 2, Math.PI / 2]).clamp(true);
+    const pt = (a, r) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', `Meterschijf: wijzer op ${v} van ${max} meters`);
+    const g = svg.append('g').attr('transform', `translate(${cx},${cy})`);
+    const arc = d3.arc().innerRadius(R - 26).outerRadius(R).cornerRadius(3);
+    g.append('path').attr('d', arc({startAngle: -Math.PI / 2, endAngle: Math.PI / 2})).style('fill', 'var(--color-border-line)');
+    g.append('path').attr('d', arc({startAngle: -Math.PI / 2, endAngle: ang(v)})).style('fill', 'var(--kh-red)');
+    for (let i = 1; i <= max; i++) {
+      const a = ang(i), groot = i % 5 === 0;
+      const [x1, y1] = pt(a, R - 30), [x2, y2] = pt(a, R - (groot ? 44 : 37));
+      svg.append('line').attr('x1', x1).attr('y1', y1).attr('x2', x2).attr('y2', y2)
+        .style('stroke', i <= v ? 'var(--kh-red)' : 'var(--color-fg-muted)').attr('stroke-width', groot ? 2.5 : 1.5);
+      const [tx, ty] = pt(a, R - 58);
+      svg.append('text').attr('x', tx).attr('y', ty + 4).attr('text-anchor', 'middle')
+        .style('font-size', groot ? '13px' : '10px').style('font-weight', groot || i === v ? 800 : 500)
+        .style('fill', i === v ? 'var(--kh-red)' : 'var(--color-fg-muted)').text(i);
+    }
+    const [nx, ny] = pt(ang(v), R - 8);
+    const naald = svg.append('line').attr('x1', cx).attr('y1', cy).attr('x2', nx).attr('y2', ny)
+      .style('stroke', 'var(--color-fg)').attr('stroke-width', 4).attr('stroke-linecap', 'round');
+    svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 11).style('fill', 'var(--kh-red)').style('stroke', 'var(--color-panel)').attr('stroke-width', 3);
+    if (!el.dataset.gespeeld && window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      el.dataset.gespeeld = '1';
+      const [sx, sy] = pt(ang(0), R - 8);
+      naald.attr('x2', sx).attr('y2', sy).transition().duration(1200).ease(d3.easeElasticOut.amplitude(1).period(0.5))
+        .attrTween('x2', () => (t) => pt(ang(v * t), R - 8)[0]).attrTween('y2', () => (t) => pt(ang(v * t), R - 8)[1]);
+    }
+  });
+
+  dash.draw('mannekes', (el) => {
+    const d = ok('metertotaal');
+    el.replaceChildren();
+    if (!d || !d.length) return;
+    const n = d[0].spelers;
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', `${n} spelers op de schijf`);
+    const NS = 'http://www.w3.org/2000/svg';
+    for (let i = 0; i < n; i++) {
+      const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 34 56');
+      const hoofd = document.createElementNS(NS, 'circle'); hoofd.setAttribute('cx', '17'); hoofd.setAttribute('cy', '9'); hoofd.setAttribute('r', '7.5');
+      const lijf = document.createElementNS(NS, 'path');
+      lijf.setAttribute('d', 'M6 20 Q17 15 28 20 L30 36 Q30 38 27.5 38 L26 38 L25 54 L19 54 L17 40 L15 54 L9 54 L8 38 L6.5 38 Q4 38 4 36 Z');
+      [hoofd, lijf].forEach((p) => { p.style.fill = i % 2 ? 'var(--kh-g2)' : 'var(--kh-red)'; s.appendChild(p); });
+      el.appendChild(s);
+    }
+  });
+
+  dash.draw('meterdatum', (el) => {
+    const r = dash.data('meters');
+    el.textContent = r.meta && r.meta.updatedAt ? F.dag(String(r.meta.updatedAt).slice(0, 10)) : '01/12/2026';
+  });
+
+  dash.draw('klassement', (tb) => {
+    const d = ok('klassement');
+    tb.replaceChildren();
+    const s = dash.params().seizoen || 'Outdoor';
+    const rows = d ? d.filter((r) => r.seizoen === s).sort((a, b) => +a.rang - +b.rang) : null;
+    if (!rows || !rows.length) {
+      const td = tb.insertRow().insertCell(); td.colSpan = 5;
+      if (!rows) td.appendChild(failMsg(tb, 'klassement', 'span')); else td.textContent = 'Nog geen klassement voor dit seizoen.';
+      return;
+    }
+    rows.forEach((r) => {
+      const tr = tb.insertRow();
+      if (/^Brugge/.test(r.ploeg)) tr.className = 'eigen';
+      tr.dataset.key = encodeURIComponent(r.ploeg);
+      const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      c(r.rang, 'n');
+      const pc = c('');
+      const club = r.ploeg.replace(/\s*G\d+$/, '');
+      const kleur = {Brugge: 'var(--kh-red)', Merode: '#5b7f95', Herakles: '#6b5b95', Dragons: '#8a6d3b', Gantoise: '#4f8a8b', Rapid: '#5a8f5a'}[club] || 'var(--color-fg-muted)';
+      const bd = document.createElement('span'); bd.className = 'kh-club'; bd.style.background = kleur; bd.textContent = club.slice(0, 2).toUpperCase();
+      bd.setAttribute('aria-hidden', 'true');
+      pc.append(bd, document.createTextNode(r.ploeg));
+      c(r.gespeeld, 'n'); c(r.punten, 'n pt'); c(F.signed(+r.saldo), 'n');
+    });
+  });
+
+  dash.draw('opkomst', (el) => {
+    const d = ok('trainingsdagen');
+    el.replaceChildren();
+    if (!d || !d.length) { el.appendChild(failMsg(el, 'trainingsdagen')); return; }
+    const W = el.clientWidth || 500, H = 180, m = {t: 18, r: 8, b: 26, l: 28};
+    const x = d3.scaleBand().domain(d.map((r) => r.datum)).range([m.l, W - m.r]).padding(0.3);
+    const y = d3.scaleLinear().domain([0, Math.max(24, d3.max(d, (r) => r.totaal))]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Aantal aanwezigen per training, G1 en G2 gestapeld');
+    svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(0)).call((g) => g.select('.domain').remove());
+    const step = Math.ceil(d.length / Math.max(1, Math.floor((W - m.l) / 40)));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).tickSizeOuter(0).tickValues(x.domain().filter((_, i) => i % step === 0)).tickFormat((dt) => KH.fmt.kort(dt)));
+    const tip = d3.select(el).append('div').attr('class', 'kh-tip').style('display', 'none');
+    const g = svg.append('g').selectAll('g').data(d).join('g').style('cursor', 'pointer');
+    g.append('rect').attr('x', (r) => x(r.datum)).attr('width', x.bandwidth()).attr('y', (r) => y(r.g1)).attr('height', (r) => y(0) - y(r.g1)).style('fill', 'var(--kh-g1)');
+    g.append('rect').attr('x', (r) => x(r.datum)).attr('width', x.bandwidth()).attr('y', (r) => y(r.totaal)).attr('height', (r) => y(r.g1) - y(r.totaal)).style('fill', 'var(--kh-g2)');
+    g.append('text').attr('x', (r) => x(r.datum) + x.bandwidth() / 2).attr('y', (r) => y(r.totaal) - 4).attr('text-anchor', 'middle')
+      .style('font-size', '11px').style('font-weight', 700).style('fill', 'var(--color-fg)').text((r) => r.totaal);
+    g.append('rect').attr('x', (r) => x(r.datum) - x.step() * x.padding() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent');
+    g.on('pointerenter', (ev, r) => {
+      tip.style('display', null).selectAll('*').remove();
+      tip.append('div').append('b').text(`${KH.fmt.dag(r.datum)} · ${r.totaal} aanwezig`);
+      tip.append('small').text(`G1 ${r.g1} · G2 ${r.g2}`);
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.max(0, Math.min(W - tw, x(r.datum) + x.bandwidth() / 2 - tw / 2)) + 'px').style('top', '0px');
+    }).on('pointerleave', () => tip.style('display', 'none'));
+  });
+
+  dash.draw('trainingen', (el) => {
+    const d = ok('spelerstats');
+    el.replaceChildren();
+    if (!d) { el.appendChild(failMsg(el, 'spelerstats')); return; }
+    const rows = d.filter((r) => !state.ploeg || r.ploeg === state.ploeg)
+      .sort((a, b) => b.trainingen - a.trainingen || (b.training_pct || 0) - (a.training_pct || 0) || a.speler.localeCompare(b.speler, 'nl'));
+    const max = d3.max(rows, (r) => r.trainingen) || 1;
+    rows.forEach((r, i) => {
+      const row = document.createElement('div'); row.className = 'kh-barrow';
+      const rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = rows.findIndex((x) => x.trainingen === r.trainingen) + 1;
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.speler;
+      const tr = document.createElement('span'); tr.className = 'kh-track';
+      const f = document.createElement('span'); f.className = 'kh-fill ' + r.ploeg; f.style.width = `calc(${(r.trainingen / max) * 100}% - 70px)`;
+      const v = document.createElement('b'); v.textContent = String(r.trainingen);
+      v.dataset.source = 'spelerstats'; v.dataset.field = 'trainingen'; v.dataset.where = 'speler=' + encodeURIComponent(r.speler);
+      const p = document.createElement('small'); p.textContent = F.pct(r.training_pct);
+      tr.append(f, v, p); row.append(rk, nm, tr); el.appendChild(row);
+    });
+  });
+
+  dash.draw('comeback', (el) => {
+    const d = ok('spelers');
+    const cb = d ? d.filter((r) => r.status === 'comeback').sort((a, b) => +a.nr - +b.nr) : [];
+    el.textContent = cb.length ? cb.map((r) => `#${r.nr} ${r.speler}`).join(' · ') : '—';
+  });
+
+  dash.draw('barchart', (el) => {
+    const d = ok('barstats');
+    el.replaceChildren();
+    if (!d || !d.length) { el.appendChild(failMsg(el, 'barstats')); return; }
+    const dagen = Array.from(d3.group(d, (r) => r.datum), ([datum, rows]) => {
+      const bekend = rows.filter((r) => r.bedrag != null);
+      return {datum, rows, g1: d3.sum(bekend, (r) => r.kost_g1), g2: d3.sum(bekend, (r) => r.kost_g2),
+        totaal: d3.sum(bekend, (r) => r.bedrag), onbekend: rows.length - bekend.length,
+        aanwezig: d3.sum(rows, (r) => r.aanwezig)};
+    }).sort((a, b) => d3.ascending(a.datum, b.datum));
+    const W = el.clientWidth || 500, H = 260, m = {t: 18, r: 8, b: 44, l: 44};
+    const x = d3.scaleBand().domain(dagen.map((r) => r.datum)).range([m.l, W - m.r]).padding(0.25);
+    const ymax = d3.max(dagen, (r) => r.totaal) || 1;
+    const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+    const onbekendH = y.domain()[1] * 0.2;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Baruitgaven per dag, gestapeld per ploeg');
+    svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(0).tickFormat((v) => '€' + v)).call((g) => g.select('.domain').remove());
+    const step = Math.ceil(dagen.length / Math.max(1, Math.floor((W - m.l) / 34)));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).tickSizeOuter(0).tickValues(x.domain().filter((_, i) => i % step === 0)).tickFormat((dt) => KH.fmt.kort(dt)))
+      .selectAll('text').attr('transform', 'rotate(-45)').style('text-anchor', 'end').attr('dx', '-4').attr('dy', '6');
+    const tip = d3.select(el).append('div').attr('class', 'kh-tip').style('display', 'none');
+    const g = svg.append('g').selectAll('g').data(dagen).join('g').style('cursor', 'pointer');
+    g.each(function(r) {
+      const s = d3.select(this), bx = x(r.datum), bw = x.bandwidth();
+      if (r.g1 > 0) s.append('rect').attr('x', bx).attr('width', bw).attr('y', y(r.g1)).attr('height', y(0) - y(r.g1)).style('fill', 'var(--kh-g1)');
+      if (r.g2 > 0) s.append('rect').attr('x', bx).attr('width', bw).attr('y', y(r.g1 + r.g2)).attr('height', y(r.g1) - y(r.g1 + r.g2)).style('fill', 'var(--kh-g2)');
+      if (r.onbekend) {
+        const top = r.totaal + onbekendH;
+        s.append('rect').attr('x', bx + 1).attr('width', bw - 2).attr('y', y(top)).attr('height', y(r.totaal) - y(top))
+          .attr('fill', 'none').style('stroke', 'var(--color-fg-muted)').attr('stroke-dasharray', '4 3');
+        s.append('text').attr('x', bx + bw / 2).attr('y', y(top) - 4).attr('text-anchor', 'middle')
+          .style('fill', 'var(--color-fg-muted)').style('font-size', '12px').style('font-weight', 800).text('?');
+      }
+      s.append('rect').attr('x', bx - x.step() * x.padding() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent');
+    });
+    g.on('pointerenter', (ev, r) => {
+      tip.style('display', null).selectAll('*').remove();
+      tip.append('div').append('b').text(`${KH.fmt.dag(r.datum)} · ${KH.fmt.eur(r.totaal)} · ${r.aanwezig} aanwezigen`);
+      r.rows.forEach((f) => tip.append('div').text(`${f.soort} (${f.ploeg}): ${f.bedrag == null ? 'bedrag onbekend' : KH.fmt.eur(f.bedrag) + ' · ' + f.aanwezig + ' aanw.'}`));
+      tip.append('small').text(`G1 ${KH.fmt.eur(r.g1)} · G2 ${KH.fmt.eur(r.g2)}`);
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.max(0, Math.min(W - tw, x(r.datum) + x.bandwidth() / 2 - tw / 2)) + 'px').style('top', '0px');
+    }).on('pointerleave', () => tip.style('display', 'none'));
+  });
+
+  dash.draw('barchart_per_factuur', (el) => {
+    const d = ok('barstats');
+    el.replaceChildren();
+    if (!d || !d.length) { el.appendChild(failMsg(el, 'barstats')); return; }
+    const W = el.clientWidth || 500, H = 260, m = {t: 18, r: 8, b: 44, l: 44};
+    const x = d3.scaleBand().domain(d.map((r) => r.bar_id)).range([m.l, W - m.r]).padding(0.25);
+    const y = d3.scaleLinear().domain([0, d3.max(d, (r) => r.bedrag || 0)]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Baruitgaven per activiteit, verdeeld over G1 en G2');
+    svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(0).tickFormat((v) => '€' + v)).call((g) => g.select('.domain').remove());
+    const step = Math.ceil(d.length / Math.max(1, Math.floor((W - m.l) / 34)));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).tickSizeOuter(0).tickValues(x.domain().filter((_, i) => i % step === 0)).tickFormat((id) => KH.fmt.kort(d.find((r) => r.bar_id === id).datum)))
+      .selectAll('text').attr('transform', 'rotate(-45)').style('text-anchor', 'end').attr('dx', '-4').attr('dy', '6');
+    const tip = d3.select(el).append('div').attr('class', 'kh-tip').style('display', 'none');
+    const g = svg.append('g').selectAll('g').data(d).join('g').style('cursor', 'pointer');
+    g.each(function(r) {
+      const s = d3.select(this);
+      if (r.bedrag == null) {
+        s.append('rect').attr('x', x(r.bar_id)).attr('width', x.bandwidth()).attr('y', y(y.domain()[1] * 0.25)).attr('height', y(0) - y(y.domain()[1] * 0.25))
+          .attr('fill', 'none').style('stroke', 'var(--color-fg-muted)').attr('stroke-dasharray', '4 3');
+        s.append('text').attr('x', x(r.bar_id) + x.bandwidth() / 2).attr('y', y(y.domain()[1] * 0.25) - 4).attr('text-anchor', 'middle')
+          .style('fill', 'var(--color-fg-muted)').style('font-size', '12px').style('font-weight', 800).text('?');
+      } else {
+        s.append('rect').attr('x', x(r.bar_id)).attr('width', x.bandwidth()).attr('y', y(r.kost_g1)).attr('height', y(0) - y(r.kost_g1)).style('fill', 'var(--kh-g1)');
+        s.append('rect').attr('x', x(r.bar_id)).attr('width', x.bandwidth()).attr('y', y(r.bedrag)).attr('height', y(r.kost_g1) - y(r.bedrag)).style('fill', 'var(--kh-g2)');
+      }
+      s.append('rect').attr('x', x(r.bar_id) - x.step() * x.padding() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent');
+    });
+    g.on('pointerenter', (ev, r) => {
+      tip.style('display', null).selectAll('*').remove();
+      tip.append('div').append('b').text(`${KH.fmt.dag(r.datum)} · ${r.soort} (${r.ploeg})`);
+      if (r.bedrag == null) tip.append('div').text('Bedrag nog niet gekend');
+      else {
+        tip.append('div').text(`${KH.fmt.eur(r.bedrag)} · ${r.aanwezig} aanwezigen · ${KH.fmt.eur(r.per_persoon)} p.p.`);
+        tip.append('small').text(`G1 ${KH.fmt.eur(r.kost_g1)} (${r.aanwezig_g1}) · G2 ${KH.fmt.eur(r.kost_g2)} (${r.aanwezig_g2})`);
+      }
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.max(0, Math.min(W - tw, x(r.bar_id) + x.bandwidth() / 2 - tw / 2)) + 'px').style('top', '0px');
+    }).on('pointerleave', () => tip.style('display', 'none'));
+  });
+
+  dash.draw('barploeg', (tb) => {
+    const d = ok('barkpi');
+    tb.replaceChildren();
+    if (!d) return;
+    d.forEach((r) => {
+      const tr = tb.insertRow();
+      const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      c(r.ploeg); c(F.eur(r.kost), 'n'); c(String(r.aanwezigheden), 'n'); c(F.eur(r.per_aanwezigheid), 'n'); c(F.eur(r.per_lid), 'n');
+    });
+  });
+
+  dash.draw('open', (ul) => {
+    const d = ok('barstats');
+    ul.replaceChildren();
+    if (!d) return;
+    const open = d.filter((r) => r.bedrag == null);
+    if (!open.length) { const li = document.createElement('li'); li.textContent = 'Geen openstaande facturen.'; ul.appendChild(li); return; }
+    open.forEach((r) => { const li = document.createElement('li'); li.textContent = `${KH.fmt.dag(r.datum)} – ${r.ploeg}: baruitgaven ${r.soort === 'Uit' ? 'uitwedstrijd' : r.soort === 'Thuis' ? 'thuiswedstrijd' : r.soort.toLowerCase()} ontbreken`; ul.appendChild(li); });
+    const li = document.createElement('li'); li.textContent = 'Deze activiteiten tellen niet mee in de kostengemiddelden.'; ul.appendChild(li);
+  });
+
+  dash.draw('barkost', (tb) => {
+    const d = ok('spelerstats');
+    tb.replaceChildren();
+    if (!d) return;
+    d.slice().sort((a, b) => b.barkost - a.barkost || a.speler.localeCompare(b.speler, 'nl')).forEach((r) => {
+      const tr = tb.insertRow();
+      const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      c(String(r.bar_rang), 'n'); c(r.speler);
+      const pl = c(''); const tg = document.createElement('span'); tg.className = 'kh-tag ' + r.ploeg; tg.style.marginLeft = 0; tg.textContent = r.ploeg; pl.appendChild(tg);
+      c(String(r.bar_activiteiten), 'n'); c(F.eur(r.barkost), 'n'); c(F.eur(r.bar_gem), 'n'); c(r.teambuilding ? 'Ja' : 'Nee');
+    });
+  });
+})();
+</script>
+
+</div>
+</body>
+</html>
